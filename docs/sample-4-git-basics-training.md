@@ -39,31 +39,259 @@ By the end of this module, learners will be able to:
 
 | Time | Activity |
 | --- | --- |
-| 0–5 min | Introduction: why docs teams use Git |
+| 0–5 min | Introduction: Why docs teams use Git |
 | 5–15 min | Demo: clone, branch, edit, commit |
 | 15–30 min | Hands-on exercise: fix a typo in a practice repo |
 | 30–40 min | Pull requests and review |
 | 40–45 min | Knowledge check and questions |
 
-## Hands-on exercise
 
-Practice the full workflow in a sample repository: [kgbrowne24/git-practice](https://github.com/kgbrowne24/git-practice).
+## 1. Introduction: Why docs teams use Git
 
-1. Fork the repository. Select **Fork** at the top right of the page, then **Create fork**.
-2. Clone your fork: `git clone https://github.com/YOUR-USERNAME/git-practice.git`
-3. Go into the folder: `cd git-practice`
-4. Create a branch named after yourself: `git switch -c fix-typo-YOUR-NAME`
-5. Open `README.md` and fix the typo.
-6. Check what changed: `git status`
-7. Stage and commit your change: `git add README.md`, then `git commit -m 'Fix typo in README'`
-8. Push your branch: `git push -u origin fix-typo-YOUR-NAME`
-9. On GitHub, open your fork, select **Compare & pull request**, and then **Create pull request**.
+Git is a version control system that tracks changes to files over time. It enables documentation writers to collaborate, maintain a history of revisions, and manage updates without overwriting each other's work.
 
-**Expected result:** Your pull request shows one changed line, with the typo corrected.
+In a docs-as-code workflow, documentation is managed using many of the same tools and processes developers use to manage software.
+
+### Git vs. GitHub
+
+Git tracks and manages changes to files on your computer. GitHub hosts Git repositories online and provides tools for collaboration, review, and sharing.
+
+### Key concepts
+
+| Term | Description |
+| --- | --- |
+| Repository (repo) | A collection of project files and their revision history. |
+| Fork | A personal copy of a repository hosted on GitHub. |
+| Clone | A local copy of a repository. |
+| Branch | An independent line of development where you can make changes without affecting the main branch. |
+| Commit | A recorded set of changes with a descriptive message. |
+| Push | Sends local commits to a remote repository. |
+| Pull request (PR) | A request to review and merge changes. |
+
+### Why it matters
+
+Git enables documentation teams to:
+
+- Track what changed, when, and by whom.
+- Work on updates independently.
+- Review changes before publication.
+- Recover previous versions of documentation.
+- Coordinate documentation updates with software releases.
+
+
+## 2. Demo: Clone, branch, edit, commit
+
+In this demonstration, you'll follow a basic Git workflow to understand how documentation changes are recorded locally.
+
+### Step 1: Fork the repository
+
+1. Open the [Git practice repository](https://github.com/kgbrowne24/git-practice).
+2. Click **Fork** in the upper-right corner.
+3. Click **Create fork**.
+
+You now have a copy of the repository in your own GitHub account.
+
+### Step 2: Clone your fork
+
+Open Terminal and run the following command, replacing `YOUR-USERNAME` with your GitHub username:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/git-practice.git
+```
+
+Navigate to the repository:
+
+```bash
+cd git-practice
+```
+
+### Step 3: Create a branch
+
+Create and switch to a new branch:
+
+```bash
+git switch -c demo-edit
+```
+
+This allows you to make changes without modifying the `main` branch.
+
+### Step 4: Create a Markdown file
+
+Using your text editor, create a file named `demo.md` in the `git-practice` folder.
+
+Add the following content and save the file:
+
+```markdown
+# Git Demonstration
+
+This is my first documentation change using Git.
+```
+
+Check the status of your repository:
+
+```bash
+git status
+```
+
+Git identifies the new file as untracked.
+
+### Step 5: Stage and commit the change
+
+Stage the file:
+
+```bash
+git add demo.md
+```
+
+Commit the change with a descriptive message:
+
+```bash
+git commit -m "Add Git demonstration file"
+```
+
+### Step 6: Verify the commit
+
+View your most recent commit:
+
+```bash
+git log -1
+```
+
+Return to the main branch before starting the next exercise:
+
+```bash
+git switch main
+```
+
+Your demonstration change is saved on the `demo-edit` branch. It has not been uploaded to GitHub or merged into `main`.
+
+
+
+
+## 3. Hands-on exercise: Fix a typo
+
+Now that you've seen the basic workflow, apply what you've learned to a real documentation task.
+
+### Scenario
+
+You've identified a typo in a project's README file. Your task is to correct it and prepare the change for review.
+
+### Step 1: Prepare your workspace
+
+If you completed the demonstration, continue working in your local `git-practice` repository.
+
+Otherwise, fork and clone the [Git practice repository](https://github.com/kgbrowne24/git-practice) using the instructions in the previous section.
+
+Make sure you're on the main branch:
+
+```bash
+git switch main
+```
+
+### Step 2: Create a working branch
+
+Create a branch using your name. Replace `your-name` with your own name:
+
+```bash
+git switch -c your-name-typo-fix
+```
+
+### Step 3: Correct the typo
+
+1. Open `README.md` in your text editor.
+2. Locate and correct the misspelled word.
+3. Save the file.
+
+Review your changes:
+
+```bash
+git diff
+```
+
+### Step 4: Stage and commit your change
+
+```bash
+git add README.md
+git commit -m "Fix typo in README"
+```
+
+### Step 5: Push your branch
+
+Send your committed change to your GitHub repository:
+
+```bash
+git push -u origin your-name-typo-fix
+```
+
+If prompted, authenticate with GitHub.
+
+### Verify your work
+
+Open your fork on GitHub and confirm that:
+
+- Your new branch is available.
+- The typo is corrected on your branch.
+- Your commit message appears in the commit history.
+- The main branch remains unchanged.
+
+Your change is now ready for review.
 
 :::note
 If Git asks for a password when you push, use a personal access token. GitHub no longer accepts account passwords for Git operations.
 :::
+
+
+## 4. Pull requests and review
+
+A pull request (PR) proposes changes to a repository and provides a space for teammates to review, discuss, and approve those changes before merging them.
+
+For documentation teams, pull requests provide an opportunity to verify technical accuracy, editorial quality, and adherence to documentation standards.
+
+### Step 1: Open a pull request
+
+1. Navigate to your fork on GitHub.
+2. Click **Compare & pull request** for your working branch. If the banner is unavailable, use the **Pull requests** tab to create a new pull request.
+3. Verify the source and destination branches:
+
+   | Setting | Value |
+   | --- | --- |
+   | Base repository | `kgbrowne24/git-practice` |
+   | Base branch | `main` |
+   | Head repository | Your fork |
+   | Compare branch | `your-name-typo-fix` |
+
+4. Enter a descriptive title, such as `Fix typo in README`.
+5. Add a brief description explaining your change.
+6. Click **Create pull request**.
+
+### Step 2: Review your changes
+
+Open the **Files changed** tab in your pull request.
+
+GitHub highlights removed content in red and added content in green.
+
+Before requesting a review, confirm that:
+
+- The intended change is present.
+- No unrelated changes are included.
+- The title and description accurately describe the update.
+
+### Step 3: Understand the review process
+
+A reviewer can:
+
+- **Comment:** Provide feedback or ask questions.
+- **Approve:** Indicate that the changes are ready to merge.
+- **Request changes:** Identify issues that need to be addressed.
+
+If revisions are requested, make additional changes on the same branch, commit them, and push again. The pull request updates automatically.
+
+### Exercise complete
+
+You've now completed a standard documentation contribution workflow, from creating a branch to submitting changes for review.
+
+Practice pull requests in this repository are closed without merging so the exercise remains available to future learners.
+
 
 ## Job aid: Git quick reference
 
@@ -76,6 +304,9 @@ If Git asks for a password when you push, use a personal access token. GitHub no
 | Save my staged changes | `git commit -m 'Describe the change'` |
 | Send my branch to GitHub | `git push -u origin <branch-name>` |
 | Get the latest changes | `git pull` |
+| View unstaged changes to tracked files  | `git diff` |
+| Switch to the main branch | `git switch main`  |
+| View the most recent commit |  `git log -1` |
 
 :::tip
 **Good commit messages** are short and say what changed and why. For example: *Fix broken link in setup guide*.
