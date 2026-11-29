@@ -70,7 +70,7 @@ All examples use the following placeholder URL:
 Meridian uses API keys to authenticate requests. Include your API key in the `Authorization` header using the Bearer authentication scheme.
 
 :::tip
-**For security, store your key in an environment variable rather than embedding it directly in scripts*.
+*For security, store your key in an environment variable rather than embedding it directly in scripts*.
 :::
 
 
