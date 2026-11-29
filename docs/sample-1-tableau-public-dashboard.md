@@ -143,7 +143,7 @@ You can share your dashboard by copying the link from your browser.
 
 ## Next steps
 
-See the finished dashboard on [Tableau Public](https://public.tableau.com/app/profile/kelly.browne3199/viz/Coffeesalesdashboard_17956340453150/Coffeesalesoverview) <br />
+See the finished dashboard on [Tableau Public](https://public.tableau.com/app/profile/kelly.browne3199/viz/Coffeesalesdashboard_17956340453150/Coffeesalesoverview). <br />
 
 To keep practicing, add a third chart that shows the quantity sold by product category. Use the same steps as Step 3, but put Quantity on Rows instead of Sales. Then add the new sheet to your dashboard.
 
