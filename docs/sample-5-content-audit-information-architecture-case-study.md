@@ -136,7 +136,7 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 **Before you begin**
 
 - Obtain the `job_id` returned by the dataset submission request
-- Configure n API key
+- Configure an API key with the `jobs:read` permission
 
 **Procedure**
 
