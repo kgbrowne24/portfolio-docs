@@ -1,5 +1,3 @@
-		
-
 ---
 title: "Sample 2: Docs-as-Code Site"
 sidebar_position: 2
