@@ -55,8 +55,9 @@ A typical integration follows four steps:
 Before you begin, make sure you have:
 
 - Access to a Meridian development environment
-- An API key with `datasets:write` and `jobs:read` permissions
-- A terminal with cURL installed
+- An API key. Create one in your Meridian environment settings
+- An API key with `datasets:write`, `datasets:read`, and `jobs:read` permissions
+- A terminal with cURL installed (examples use a Unix-style shell)
 - Basic familiarity with REST APIs and JSON
 
 **Base URL**
@@ -274,7 +275,8 @@ The following table describes common API errors and recommended resolutions.
 | 403 | Forbidden | Insufficient API permissions | Confirm the key has the required scopes |
 | 404 | Not Found | Invalid dataset or job ID | Verify the resource ID and environment |
 | 429 | Too Many Requests | API rate limit exceeded | Wait before retrying; use `Retry-After` when provided |
-| 500 | Internal Server Error | Unexpected server-side failure | Check the dataset or job status before retrying; contact support if the issue persists|
+| 500 | Internal Server Error | Unexpected server-side failure | Check the dataset or job status before retrying; contact support if the issue persists |
+| 503 | Service Unavailable | Service temporarily unavailable| Retry with backoff |
 
 ### Example error response
 
@@ -298,7 +300,6 @@ For production integrations:
 - For submissions (POST requests), check whether the dataset or job already exists before retrying. Resubmitting can create duplicate data unless the API supports idempotency.
 - Honor the `Retry-After` header when present.
 - Do not automatically retry invalid requests (HTTP 400) without correcting the payload.
-- Before retrying a submission, check whether the dataset or job already exists. Avoid automatically resubmitting ingestion requests unless the API supports idempotency, to prevent duplicate data.
 
 ## Integration checklist
 
