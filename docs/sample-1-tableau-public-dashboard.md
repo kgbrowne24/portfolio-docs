@@ -113,7 +113,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
   style={{ width: '100%', height: 'auto' }}
 />
 
-
+<br />
 
 :::caution
 Publishing makes your dashboard public. The sample data is fictional, so it's safe to share."
