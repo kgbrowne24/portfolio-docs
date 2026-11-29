@@ -107,6 +107,8 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 5. Select a bar. The **Sales by month** chart updates to show only that selection. Select the same bar again to clear it.
 6. Rename the dashboard **Coffee sales overview**.
 
+<br />
+
 <img
   src={stepFour}
   alt="Tableau Public dashboard named Coffee sales overview, with the sales by month line chart above the sales by region bar chart."
