@@ -8,7 +8,8 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 
 **Objective:** Demonstrate how a docs-as-code workflow supports collaborative documentation development, version control, and consistent publishing.
 
-**Audience:** Hiring managers and engineers reviewing my workflow <br />
+**Audience:** Hiring managers and engineers reviewing my workflow. <br />
+
 **What it shows:** Markdown authoring, Git branches and pull requests, and a static site built with Docusaurus.
 
 **Approach:** Built this portfolio site with Markdown, Git, GitHub, and Docusaurus, and documented how it's set up. Each page is a Markdown file in a Git repository. I preview changes locally and publish them to GitHub Pages.
