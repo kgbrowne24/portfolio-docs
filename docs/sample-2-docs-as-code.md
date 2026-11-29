@@ -116,13 +116,12 @@ Your device shows a Wi-Fi connection, but pages won't load.
 Check whether other devices have the same problem first. It tells you whether the issue is your device or your network.
 :::
 ```
-
-## Example pull request
+## Example pull request description
 
 **Title:** Add Wi-Fi troubleshooting articles
 
 **What changed:** Added three troubleshooting articles to `docs/` and linked them in the sidebar.
 
-**Why:** Readers asked for self-service steps for the most common home network problems.
+**Why:** Gives readers self-service steps for the most common home network problems.
 
 **How to review:** Run `npm start`, open the Wi-Fi section, and follow each procedure. Confirm that every step is accurate and that no links are broken.
