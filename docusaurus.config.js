@@ -21,11 +21,10 @@ const config = {
 
   // Set the production url of your site here
   url: 'https://kgbrowne24.github.io',
-baseUrl: '/portfolio-docs/',
-organizationName: 'kgbrowne24',
-projectName: 'portfolio-docs',
-trailingSlash: false,
-
+  baseUrl: '/portfolio-docs/',
+  organizationName: 'kgbrowne24',
+  projectName: 'portfolio-docs',
+  trailingSlash: false,
   onBrokenLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set

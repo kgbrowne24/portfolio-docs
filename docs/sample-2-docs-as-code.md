@@ -73,17 +73,31 @@ https://kgbrowne24.github.io/portfolio-docs/
 ## Site configuration (excerpt)
 
 ```js
-// docusaurus.config.js
-module.exports = {
-  title: 'Kelly Browne: Documentation Portfolio',
-  tagline: 'Technical writing, help content, and training',
+// docusaurus.config.js (excerpt)
+const config = {
+  title: 'Kelly Browne | Documentation Portfolio',
   url: 'https://kgbrowne24.github.io',
   baseUrl: '/portfolio-docs/',
   organizationName: 'kgbrowne24',
   projectName: 'portfolio-docs',
   trailingSlash: false,
   onBrokenLinks: 'throw',
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.js',
+          routeBasePath: '/',
+        },
+        blog: false,
+      },
+    ],
+  ],
 };
+
+export default config;
 ```
 
 ## Sample page with front matter
