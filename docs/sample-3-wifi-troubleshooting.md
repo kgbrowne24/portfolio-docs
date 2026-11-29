@@ -35,8 +35,8 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 **Try this:**
 
 1. Check another device. If it also has no internet, the problem is your network, not your device.
-2. Unplug the power from your modem and your router. Wait 30 seconds. If you have one combined device, unplug it and wait 30 seconds, then plug it back in.
-3. Plug in the modem first and wait about two minutes. The lights should turn solid, or stop blinking, before you continue.
+2. Unplug the power from your modem and your router. If you have one combined device, unplug that one instead. Wait 30 seconds.
+3. Plug in the modem and wait about two minutes. The lights should turn solid, or stop blinking, before you continue. If you have a combined device, plug it in, wait about two minutes, and skip to step 5.
 4. Plug in the router and wait another two minutes.
 5. Reconnect your device and try loading a website. The page should load.
 
@@ -64,7 +64,7 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 **Try this:**
 
 1. Check the label on the bottom or back of your router. You should see a line labeled Password, Wi-Fi Key, or something similar.
-2. If you have a device that's already connected, Look in its Wi-Fi settings for an option to show the saved password.
+2. If you have a device that's already connected, look in its Wi-Fi settings for an option to show the saved password.
 3. Sign in to your router's settings page, using the address and login printed on the router's label, and look for the Wi-Fi settings. The current password should appear there.
 
 **Last resort:** A factory reset restores the default password, but it also erases all your router settings. Use it only if the other steps don't work.
