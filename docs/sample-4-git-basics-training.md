@@ -9,6 +9,10 @@ description: A 45-minute training module with objectives, agenda, hands-on exerc
 
 **Objective:** Demonstrate how to develop task-oriented technical training that helps beginners learn foundational Git concepts and workflows.
 
+**Audience:** Technical writers new to docs-as-code workflows <br />
+**Length:** 45 minutes, instructor-led or self-guided <br />
+**Prerequisites:** Git installed, a GitHub account, and a text editor.
+
 **Approach:** Designed an introductory training module that combines plain-language explanations, practical command examples, and hands-on exercises. Organized the content progressively, introducing core concepts before asking learners to apply them.
 
 **Key documentation decisions:**
@@ -19,11 +23,6 @@ description: A 45-minute training module with objectives, agenda, hands-on exerc
 - Incorporated hands-on practice to help learners build confidence using Git.
 
 **Skills demonstrated:** Technical training, instructional design, developer education, task-based documentation, and technical communication.
-
-
-**Audience:** Technical writers new to docs-as-code workflows <br />
-**Length:** 45 minutes, instructor-led or self-guided <br />
-**Prerequisites:** Git installed, a GitHub account, and a text editor
 
 ## Learning objectives
 
@@ -60,7 +59,9 @@ Fork the practice repository, clone it, and create a branch named after yourself
 | Send my branch to GitHub | `git push -u origin <branch-name>` |
 | Get the latest changes | `git pull` |
 
+:::tip
 **Good commit messages** are short and say what changed and why. For example: *Fix broken link in setup guide*.
+:::
 
 ## Knowledge check
 

@@ -9,6 +9,8 @@ description: Three home Wi-Fi troubleshooting articles written for non-technical
 
 **Objective:** Demonstrate how to create structured, user-focused troubleshooting documentation that helps users independently diagnose and resolve common technical issues.
 
+**Audience:** Home users with no networking background <br />
+
 **Approach:** Developed a knowledge base article addressing common Wi-Fi connectivity problems. Organized the content around observable symptoms and progressively introduced troubleshooting steps, beginning with simple checks before moving to more advanced solutions.
 
 **Key documentation decisions:**
@@ -20,8 +22,7 @@ description: Three home Wi-Fi troubleshooting articles written for non-technical
 
 **Skills demonstrated:** Troubleshooting documentation, knowledge base development, technical support content, task-based writing, and user experience.
 
-**Audience:** Home users with no networking background <br />
-**Goal:** Help readers solve common problems on their own, in clear, short steps
+
 
 ## Wi-Fi is connected but there is no internet
 
