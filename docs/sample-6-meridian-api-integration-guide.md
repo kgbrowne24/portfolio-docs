@@ -23,7 +23,10 @@ This guide walks through a basic integration, from authenticating an API request
 
 **Skills demonstrated:** API documentation, developer documentation, information architecture, Markdown/MDX, and visual technical communication.
 
+:::note
 *Portfolio sample using a fictional API. Examples are illustrative and have not been validated against a live service.*
+::: 
+
 
 ## Overview
 
