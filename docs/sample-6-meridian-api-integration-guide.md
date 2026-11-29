@@ -60,7 +60,10 @@ All examples use the following placeholder URL:
 
 `https://api.example.com/v1`
 
-Replace this URL with the endpoint for your environment.
+:::note
+**Replace this URL with the endpoint for your environment*.
+:::
+
 
 ## Step 1: Configure authentication
 
