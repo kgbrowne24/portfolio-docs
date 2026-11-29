@@ -110,7 +110,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 <img
   src={stepFour}
   alt="Tableau Public dashboard named Coffee sales overview, with the sales by month line chart above the sales by region bar chart."
-  style={{ width: '100%', height: 'auto' }}
+  style={{ width: '100%', height: 'auto' margin-bottom: '1.5rem' }}
 />
 
 <br />
