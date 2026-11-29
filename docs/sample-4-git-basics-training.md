@@ -47,7 +47,23 @@ By the end of this module, learners will be able to:
 
 ## Hands-on exercise
 
-Fork the practice repository, clone it, and create a branch named after yourself. Fix the typo in `README.md`, commit the change with a clear message, push the branch, and open a pull request.
+Practice the full workflow in a sample repository: [kgbrowne24/git-practice](https://github.com/kgbrowne24/git-practice).
+
+1. Fork the repository. Select **Fork** at the top right of the page, then **Create fork**.
+2. Clone your fork: `git clone https://github.com/YOUR-USERNAME/git-practice.git`
+3. Go into the folder: `cd git-practice`
+4. Create a branch named after yourself: `git switch -c fix-typo-YOUR-NAME`
+5. Open `README.md` and fix the typo.
+6. Check what changed: `git status`
+7. Stage and commit your change: `git add README.md`, then `git commit -m 'Fix typo in README'`
+8. Push your branch: `git push -u origin fix-typo-YOUR-NAME`
+9. On GitHub, open your fork, select **Compare & pull request**, and then **Create pull request**.
+
+**Expected result:** Your pull request shows one changed line, with the typo corrected.
+
+:::note
+If Git asks for a password when you push, use a personal access token. GitHub no longer accepts account passwords for Git operations.
+:::
 
 ## Job aid: Git quick reference
 
