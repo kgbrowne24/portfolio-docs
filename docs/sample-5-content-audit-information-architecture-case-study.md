@@ -22,7 +22,10 @@ description: A content audit, information architecture redesign, and documentati
 
 **Skills demonstrated:** Content strategy, information architecture, content auditing, technical editing, documentation usability, and UX writing.
 
+:::note
 *Portfolio sample based on a fictional data platform. Findings and recommendations are illustrative; improvements have not been measured against a live documentation site.*
+:::
+
 
 ## Project overview
 
@@ -163,7 +166,10 @@ curl --request GET \
 
 **If the job fails:** Open **Resolve failed jobs** to inspect error details. Do not automatically resubmit the same data unless the API guarantees safe retries or supports idempotency.
 
-> The endpoint, permissions, and responses above are fictional examples and have not been validated against a live API.
+:::note
+*The endpoint, permissions, and responses above are fictional examples and have not been validated against a live API.*
+::: 
+
 
 ### What changed—and why
 
