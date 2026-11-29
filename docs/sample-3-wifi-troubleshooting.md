@@ -13,9 +13,9 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 
 **Goal:** Help readers fix common Wi-Fi problems on their own in under 10 minutes <br />
 
-**Tools:** Markdown, Docusaurus, GitHub Pages, Visual Studio Code)
+**Tools:** Markdown, Docusaurus, GitHub Pages, Visual Studio Code
 
-**Approach:** Developed 5 knowledge base articles addressing common Wi-Fi problems. Organized the content around observable symptoms and progressively introduced troubleshooting steps, beginning with simple checks before moving to more advanced solutions.
+**Approach:** Developed five knowledge base articles addressing common Wi-Fi problems. Organized the content around observable symptoms and progressively introduced troubleshooting steps, beginning with simple checks before moving to more advanced solutions.
 
 **Key documentation decisions:**
 - Used symptom-based headings to help users quickly identify relevant information.
@@ -35,7 +35,7 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 **Try this:**
 
 1. Check another device. If it also has no internet, the problem is your network, not your device.
-2. Unplug the power from your modem and your router. Wait 30 seconds.
+2. Unplug the power from your modem and your router. Wait 30 seconds. If you have one combined device, unplug it and wait 30 seconds, then plug it back in.
 3. Plug in the modem first and wait about two minutes. The lights should turn solid, or stop blinking, before you continue.
 4. Plug in the router and wait another two minutes.
 5. Reconnect your device and try loading a website. The page should load.
@@ -59,13 +59,17 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 
 ## I forgot my Wi-Fi password
 
+**Symptoms:** You want to connect a new device but don't know the Wi-Fi password.
+
 **Try this:**
 
-1. heck the label on the bottom or back of your router. You should see a line labeled Password, Wi-Fi Key, or something similar.
-2. If you have a device that's already connected, look in its Wi-Fi settings for an option to show the saved password.
-3. Sign in to your router's settings page and look for the Wi-Fi settings. The current password should appear there.
+1. Check the label on the bottom or back of your router. You should see a line labeled Password, Wi-Fi Key, or something similar.
+2. If you have a device that's already connected, Look in its Wi-Fi settings for an option to show the saved password.
+3. Sign in to your router's settings page, using the address and login printed on the router's label, and look for the Wi-Fi settings. The current password should appear there.
 
 **Last resort:** A factory reset restores the default password, but it also erases all your router settings. Use it only if the other steps don't work.
+
+**Still not working?** If you can't sign in to your router's settings page, contact your internet provider for help.
 
 ## Wi-Fi keeps disconnecting
 
@@ -75,7 +79,7 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 
 1. Check other devices. If only one device keeps disconnecting, the problem is probably that device. If all of them do, the problem is your router or internet service.
 2. Turn Wi-Fi off on your device, wait 10 seconds, and turn it back on. The device should reconnect within a few seconds.
-3. In your device's Wi-Fi settings, choose to forget the network, then reconnect and enter your password. You need the password for this step. If you don't have it, see "I forgot my Wi-Fi password." The device should show that it's connected.
+3. In your device's Wi-Fi settings, choose to forget the network, then reconnect and enter your password. You need the password for this step. If you don't have it, see [I forgot my Wi-Fi password](#i-forgot-my-wi-fi-password). The device should show that it's connected.
 4. Move your router away from microwave ovens, cordless phones, and baby monitors, which can interfere with the signal.
 5. Unplug your router and modem for 30 seconds, then plug them back in. Wait about two minutes. The connection should stay steady afterward.
 6. Check your router's settings page or app for a firmware update, and install it if one is available.
