@@ -49,7 +49,7 @@ portfolio-docs/
 ## README.md
 
 ```markdown
-# Kelly Browne: Documentation Portfolio
+# Kelly Browne | Documentation Portfolio
 
 Writing samples for technical documentation, help center content, and training.
 
@@ -66,8 +66,8 @@ https://kgbrowne24.github.io/portfolio-docs/
 ## How I work
 
 - Each sample is a Markdown file in `docs/`.
-- I make changes on a branch and merge them through a pull request.
-- I publish the site with `npm run deploy`.
+- I edit Markdown files locally, preview with npm start, and publish with Git.
+- I publish the site with `GIT_USER=kgbrowne24 npm run deploy`.
 ```
 
 ## Site configuration (excerpt)
