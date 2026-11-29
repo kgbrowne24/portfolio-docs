@@ -14,6 +14,8 @@ description: A content audit, information architecture redesign, and documentati
 
 **Tools:** Markdown/MDX, Docusaurus, tables and text-based navigation diagrams
 
+**Deliverables:** A content inventory of 12 fictional pages, editorial recommendations, a before-and-after navigation model, a task-based page rewrite, an implementation plan, and a measurement plan.
+
 **Approach:** Evaluated a fictional data platform's documentation for structural, editorial, and usability issues. Developed a content inventory, identified opportunities to consolidate and reorganize information, and proposed a revised navigation structure. Included a before-and-after content example to demonstrate how individual pages could be improved.
 
 **Key documentation decisions:**
@@ -58,7 +60,7 @@ Each page received a recommended action: **keep**, **revise**, **merge**, **spli
 | --- | --- | --- | --- | --- |
 | 01 | Platform Overview | Describes features but offers no next step | Revise | Start here / Overview |
 | 02 | First Steps | Vague title; prerequisites scattered elsewhere | Revise | Start here / Quickstart |
-| 03 | Credentials | Mixes key creation with authorization concepts | Split and revise | Security / API keys; Security / Permissions |
+| 03 | Credentials | Mixes key creation with authorization concepts | Split and revise | `Security / API keys; Security / Roles and permissions` |
 | 04 | Sources | Broad reference page with setup instructions embedded | Split and revise | Connect data / Supported sources; Connect data / Configure a source |
 | 05 | Upload Data | Overlaps with Batch Import | Merge | Ingest data / Submit a dataset |
 | 06 | Batch Import | Duplicates upload instructions with different terminology | Merge | Ingest data / Submit a dataset |
@@ -134,7 +136,7 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 **Before you begin**
 
 - Obtain the `job_id` returned by the dataset submission request
-- Configure n API key with the jobs:read permission
+- Configure n API key with the `jobs:read` permission
 
 **Procedure**
 
@@ -203,12 +205,6 @@ Because this is a hypothetical redesign, the following are **proposed measures**
 | Improve task completion | Percentage of testers who finish a documented workflow | Scenario-based usability testing |
 | Improve maintenance | Percentage of pages with an owner and review date | Documentation metadata audit |
 | Reduce dead ends | Broken-link count and navigation exits | Link checker and analytics, where available |
-
-
-## 7. Deliverables
-
-**Deliverables in this case study:** A sample content inventory, editorial recommendations, before-and-after navigation model, task-based rewrite, implementation plan, and evaluation framework.
-
 
 ## Limitations
 
