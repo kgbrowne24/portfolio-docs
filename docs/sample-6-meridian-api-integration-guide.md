@@ -5,13 +5,16 @@ description: Use the Meridian Data Platform REST API to submit datasets, monitor
 ---
 import workflowImage from '@site/static/img/data-ingestion-workflow.png';
 
-# Integrate with the Meridian Data Platform API
-
-This guide walks through a basic integration, from authenticating an API request to confirming a successful ingestion.
 
 ## About This Sample
 
 **Objective:** Demonstrate how to document a REST API integration for developers, using a fictional data ingestion platform.
+
+**Audience:** Developers integrating an application or automated workflow with a data platform API
+
+**Goal:** Take a developer from an API key to a verified, ingested dataset
+
+**Tools:** cURL, JSON, Markdown/MDX, Docusaurus
 
 **Approach:** Structured the guide around the developer's workflow, from authentication and dataset submission to monitoring ingestion and verifying results. Included example requests and responses, troubleshooting guidance, and a workflow diagram to support understanding.
 
@@ -29,6 +32,8 @@ This guide walks through a basic integration, from authenticating an API request
 
 
 ## Overview
+
+This guide walks through a basic integration, from authenticating an API request to confirming a successful ingestion.
 
 The Meridian API enables applications and automated workflows to submit structured data for processing.
 
@@ -61,7 +66,7 @@ All examples use the following placeholder URL:
 `https://api.example.com/v1`
 
 :::note
-**Replace this URL with the endpoint for your environment*.
+*Replace this URL with the endpoint for your environment.*
 :::
 
 
@@ -70,7 +75,7 @@ All examples use the following placeholder URL:
 Meridian uses API keys to authenticate requests. Include your API key in the `Authorization` header using the Bearer authentication scheme.
 
 :::tip
-*For security, store your key in an environment variable rather than embedding it directly in scripts*.
+*For security, store your key in an environment variable rather than embedding it directly in scripts.*
 :::
 
 
@@ -131,14 +136,14 @@ curl --request POST \
 
 ### Request parameters
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `records[].name` | string | Yes | Unique dataset name within the workspace |
-| `records[].format` | string | Yes | Data format; this example supports `json` |
-| `records[].records` | array | Yes | One or more records to ingest |
-| `records[].transaction_id` | string | Yes | Unique transaction identifier |
-| `records[].amount` | number | Yes | Transaction amount |
-| `records[].currency` | string | Yes | Three-letter ISO currency code |
+| Parameter                  | Type   | Required | Description                                |
+| -------------------------- | ------ | -------- | ------------------------------------------ |
+| `name`                     | string | Yes      | Unique dataset name in your environment    |
+| `format`                   | string | Yes      | Data format; this example supports `json`  |
+| `records`                  | array  | Yes      | One or more records to ingest              |
+| `records[].transaction_id` | string | Yes      | Unique transaction identifier              |
+| `records[].amount`         | number | Yes      | Transaction amount                         |
+| `records[].currency`       | string | Yes      | Three-letter ISO currency code   
 
 ### Example response
 
@@ -192,7 +197,31 @@ curl --request GET \
 | `pending` | Job is queued for processing | Wait and check again |
 | `running` | Records are being processed | Continue monitoring |
 | `completed` | Processing finished successfully | Verify the dataset |
-| `failed` | Processing stopped because of an error | Review the error details |
+| `failed` | Processing stopped because of an error | Review the errors array in the job response |
+
+### Example failed job response
+
+**HTTP 200 OK**
+
+```json
+{
+  "job_id": "job_7822",
+  "dataset_id": "ds_10483",
+  "status": "failed",
+  "records_processed": 0,
+  "records_failed": 1,
+  "errors": [
+    {
+      "record_index": 0,
+      "code": "INVALID_CURRENCY",
+      "message": "The 'currency' field must be a three-letter ISO currency code."
+    }
+  ],
+  "completed_at": "2026-11-01T14:35:12Z"
+}
+```
+
+When a job fails, the `errors` array identifies the record and the reason.
 
 For automated integrations, poll the status endpoint until the job reaches `completed` or `failed`.
 
@@ -245,7 +274,7 @@ The following table describes common API errors and recommended resolutions.
 | 403 | Forbidden | Insufficient API permissions | Confirm the key has the required scopes |
 | 404 | Not Found | Invalid dataset or job ID | Verify the resource ID and environment |
 | 429 | Too Many Requests | API rate limit exceeded | Wait before retrying; use `Retry-After` when provided |
-| 500 | Internal Server Error | Unexpected server-side failure | Retry with backoff; contact support if the issue persists |
+| 500 | Internal Server Error | Unexpected server-side failure | Check the dataset or job status before retrying; contact support if the issue persists|
 
 ### Example error response
 
@@ -265,7 +294,8 @@ Use the `request_id` when contacting support so the request can be traced in ser
 
 For production integrations:
 
-- Retry temporary failures such as HTTP 429, 502, 503, and 504 using exponential backoff.
+- Retry status checks (GET requests) that fail with HTTP 429, 502, 503, or 504, using exponential backoff.
+- For submissions (POST requests), check whether the dataset or job already exists before retrying. Resubmitting can create duplicate data unless the API supports idempotency.
 - Honor the `Retry-After` header when present.
 - Do not automatically retry invalid requests (HTTP 400) without correcting the payload.
 - Before retrying a submission, check whether the dataset or job already exists. Avoid automatically resubmitting ingestion requests unless the API supports idempotency, to prevent duplicate data.
