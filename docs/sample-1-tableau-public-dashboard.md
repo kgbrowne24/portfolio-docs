@@ -19,9 +19,9 @@ import stepFive from '@site/static/img/step-5-Save-and-publish.png';
 
 **Tools:** Tableau Public web authoring (free, runs in a browser) and a small sample CSV file
 
-**Tested with:** Tableau Public web authoring, November, 2026.
+**Tested with:** Tableau Public web authoring, November 2026.
 
-**Approach:** I wrote this guide after completing the workflow myself. I used a short fictional dataset that readers can download, so everyone works with the same data and sees the same results. I split the task into four stages (connect to data, build two charts, assemble a dashboard, publish) and ended each stage with a visible result, so readers can stop and resume without losing their place.
+**Approach:** I wrote this guide after completing the workflow myself. I used a short fictional dataset that readers can download, so everyone works with the same data and sees the same results. I split the task into five steps (connect to data, build sales over time chart, build sales by region chart, assemble a dashboard, publish) and ended each step with a visible result, so readers can stop and resume without losing their place.
 
 **Key documentation decisions:**
 
@@ -66,7 +66,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepOne}
-  alt="Step 1: Connect to the data"
+  alt="ableau Public data source page showing the five columns of coffee-sales.csv."
   style={{ width: '100%', height: 'auto' }}
 />
 
@@ -80,7 +80,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepTwo}
-  alt="Step 2: Build a chart of sales over time"
+  alt="Tableau Public worksheet with Order Date on Columns and Sales on Rows, showing a line chart of sales by month."
   style={{ width: '100%', height: 'auto' }}
 />
 
@@ -94,7 +94,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepThree}
-  alt="Step 3: Build a chart of sales by region"
+  alt="Tableau Public worksheet named Sales by region, showing a bar chart with one bar per region, colored by product category."
   style={{ width: '100%', height: 'auto' }}
 />
 
@@ -109,11 +109,15 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepFour}
-  alt="Step 4: Build the dashboard"
+  alt="Tableau Public dashboard named Coffee sales overview, with the sales by month line chart above the sales by region bar chart."
   style={{ width: '100%', height: 'auto' }}
 />
 
-## Step 5: Save and publish
+:::caution
+Publishing makes your dashboard public. The sample data is fictional, so it's safe to share."
+:::
+
+## Step 5: Publish your dashboard
 
 1. Click the blue **Publish** button in the top toolbar.
 2. Enter a name for the workbook, such as **Coffee sales dashboard**, then select **Publish**.
@@ -121,7 +125,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepFive}
-  alt="Step 5: Save and publish"
+  alt="Tableau Public toolbar with the blue Publish button used to publish the dashboard."
   style={{ width: '100%', height: 'auto' }}
 />
 
