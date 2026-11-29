@@ -60,7 +60,7 @@ Each page received a recommended action: **keep**, **revise**, **merge**, **spli
 | --- | --- | --- | --- | --- |
 | 01 | Platform Overview | Describes features but offers no next step | Revise | Start here / Overview |
 | 02 | First Steps | Vague title; prerequisites scattered elsewhere | Revise | Start here / Quickstart |
-| 03 | Credentials | Mixes key creation with authorization concepts | Split and revise | `Security / API keys; Security / Roles and permissions` |
+| 03 | Credentials | Mixes key creation with authorization concepts | Split and revise | Security / API keys; Security / Roles and permissions |
 | 04 | Sources | Broad reference page with setup instructions embedded | Split and revise | Connect data / Supported sources; Connect data / Configure a source |
 | 05 | Upload Data | Overlaps with Batch Import | Merge | Ingest data / Submit a dataset |
 | 06 | Batch Import | Duplicates upload instructions with different terminology | Merge | Ingest data / Submit a dataset |
@@ -136,7 +136,7 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 **Before you begin**
 
 - Obtain the `job_id` returned by the dataset submission request
-- Configure n API key with the `jobs:read` permission
+- Configure n API key
 
 **Procedure**
 
