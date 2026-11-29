@@ -108,7 +108,7 @@ const config = {
 export default config;
 ```
 
-## Sample page with front matter
+## Sample page with front matter (excerpt)
 
 ```markdown
 ---
