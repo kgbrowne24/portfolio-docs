@@ -1,15 +1,18 @@
 ---
-title: "Sample 5: Content Audit and Rewrite"
+title: "Sample 5: Content Audit and Information Architecture Redesign"
 sidebar_position: 5
 description: A content audit, information architecture redesign, and documentation rewrite for a fictional data platform.
 ---
 
-# Content Audit and Information Architecture Redesign
-
-
 ## About This Sample
 
 **Objective:** Demonstrate how a content audit and information architecture redesign can improve the clarity, organization, and usability of technical documentation.
+
+**Audience:** Developers integrating with the platform, data engineers configuring ingestion workflows, and administrators managing access
+
+**Goal:** Make documentation easier to navigate by reorganizing it around user tasks
+
+**Tools:** Markdown/MDX, Docusaurus, tables and text-based navigation diagrams
 
 **Approach:** Evaluated a fictional data platform's documentation for structural, editorial, and usability issues. Developed a content inventory, identified opportunities to consolidate and reorganize information, and proposed a revised navigation structure. Included a before-and-after content example to demonstrate how individual pages could be improved.
 
@@ -31,11 +34,9 @@ description: A content audit, information architecture redesign, and documentati
 
 **Scenario:** Meridian Data Platform provides tools for configuring data sources, ingesting datasets, managing access, and monitoring processing jobs. As the platform evolved, its documentation grew without a consistent structure. Related instructions appeared in multiple locations, page titles reflected internal team terminology, and users had difficulty identifying where to start.
 
-**Objective:** Evaluate a representative set of documentation pages and propose a task-oriented structure that helps developers and data engineers find the right instructions with fewer decisions.
+**Project goal:** Evaluate a representative set of documentation pages and propose a task-oriented structure that helps developers and data engineers find the right instructions with fewer decisions.
 
-**Audience:** Developers integrating with the platform, data engineers configuring ingestion workflows, and administrators managing access.
-
-**Scope:** A sample inventory of 12 fictional documentation pages, navigation redesign, and a representative content rewrite. This exercise does not include user research or implementation in a live product.
+**Scope:** A sample inventory of 12 fictional documentation pages, navigation redesign, and a representative content rewrite. 
 
 ## 1. Audit approach
 
@@ -49,7 +50,7 @@ I assessed the sample pages against five criteria:
 | Redundancy | Does content duplicate or conflict with another page? |
 | Maintenance | Is ownership or review status clear enough to support updates? |
 
-Each page received a recommended action: **keep**, **revise**, **merge**, **move**, or **retire**. These are editorial recommendations, not evidence of completed changes.
+Each page received a recommended action: **keep**, **revise**, **merge**, **split**, **move**, **distribute**, or **retire**.
 
 ## 2. Representative content inventory
 
@@ -126,14 +127,14 @@ Documentation
 
 ### After: “Check job status” (proposed replacement)
 
-# Check job status
+#### Check job status
 
 After submitting a dataset, check its ingestion job to confirm whether processing has finished.
 
 **Before you begin**
 
-- Obtain the `job_id` returned by the dataset submission request.
-- Configure an API key with permission to read job status.
+- Obtain the `job_id` returned by the dataset submission request
+- Configure n API key with the jobs:read permission
 
 **Procedure**
 
@@ -141,7 +142,7 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 2. Read the `status` field in the response.
 3. If the status is `pending` or `running`, wait before checking again.
 4. If the status is `completed`, confirm that the processed record count matches your expectations.
-5. If the status is `failed`, review the job error details before deciding whether to resubmit data.
+5. If the status is `failed`, review the errors array in the response before deciding whether to resubmit data.
 
 **Example request**
 
@@ -151,7 +152,7 @@ curl --request GET \
   --header "Authorization: Bearer $MERIDIAN_API_KEY"
 ```
 
-**Example response**
+**Example response (shortened)**
 
 ```json
 {
@@ -204,11 +205,10 @@ Because this is a hypothetical redesign, the following are **proposed measures**
 | Reduce dead ends | Broken-link count and navigation exits | Link checker and analytics, where available |
 
 
-## 7. Deliverables and skills demonstrated
+## 7. Deliverables
 
 **Deliverables in this case study:** A sample content inventory, editorial recommendations, before-and-after navigation model, task-based rewrite, implementation plan, and evaluation framework.
 
-**Skills demonstrated:** Content auditing, information architecture, audience-centered organization, technical editing, task-based documentation, cross-reference strategy, and documentation governance.
 
 ## Limitations
 

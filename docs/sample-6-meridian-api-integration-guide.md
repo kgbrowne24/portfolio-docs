@@ -55,8 +55,7 @@ A typical integration follows four steps:
 Before you begin, make sure you have:
 
 - Access to a Meridian development environment
-- An API key. Create one in your Meridian environment settings
-- An API key with `datasets:write`, `datasets:read`, and `jobs:read` permissions
+- An API key with `datasets:write`, `datasets:read`, and `jobs:read` permissions. Create one in your Meridian environment settings.
 - A terminal with cURL installed (examples use a Unix-style shell)
 - Basic familiarity with REST APIs and JSON
 
