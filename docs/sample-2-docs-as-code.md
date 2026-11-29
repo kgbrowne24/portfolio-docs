@@ -112,24 +112,35 @@ export default config;
 
 ```markdown
 ---
-id: wifi-no-internet
-title: Wi-Fi is connected but there is no internet
+title: "Sample 1: Build Your First Dashboard in Tableau Public"
 sidebar_position: 1
-description: Steps to restore internet access when your device shows Wi-Fi connected.
+description: A help center guide for new Tableau Public users, from a CSV file to a published dashboard, with no software to install.
 ---
+import stepOne from '@site/static/img/step-1-connect-to-the-data.png';
+import stepTwo from '@site/static/img/step-2-Build-a-chart-of-sales-over-time.png';
+import stepThree from '@site/static/img/step-3-Build-a-chart-of-sales-by-region.png';
+import stepFour from '@site/static/img/step-4-Build-the-dashboard.png';
+import stepFive from '@site/static/img/step-5-Save-and-publish.png';
 
-Your device shows a Wi-Fi connection, but pages won't load.
+## About This Sample
 
-:::tip
-Check whether other devices have the same problem first. It tells you whether the issue is your device or your network.
-:::
-```
+**Objective:** Show how I write task-based help content that takes a new user from a data file to a finished dashboard in a business intelligence tool.
+
+**Audience:** New Tableau Public users with no prior experience
+
+**Goal:** Build and publish a two-chart dashboard in about 20 minutes
+
+**Tools:** Tableau Public web authoring (free, runs in a browser) and a small sample CSV file
+
+**Tested with:** Tableau Public web authoring, November 2026.
+
+
 ## Example pull request description
 
-**Title:** Add Wi-Fi troubleshooting articles
+**Title:** Add dashboard troubleshooting articles
 
 **What changed:** Added three troubleshooting articles to `docs/` and linked them in the sidebar.
 
-**Why:** Gives readers self-service steps for the most common home network problems.
+**Why:** Gives readers self-service steps for the most common dashboard problems.
 
-**How to review:** Run `npm start`, open the Wi-Fi section, and follow each procedure. Confirm that every step is accurate and that no links are broken.
+**How to review:** Run `npm start`, open the Sample 1, Troubleshooting Dashboard Problems section, and follow each procedure. Confirm that every step is accurate and that no links are broken.
