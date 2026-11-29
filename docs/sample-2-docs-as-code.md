@@ -10,9 +10,10 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 
 **Audience:** Hiring managers and engineers reviewing my workflow. <br />
 
-**What it shows:** Markdown authoring, Git branches and pull requests, and a static site built with Docusaurus.
+**What it shows:** Markdown authoring, a Git-based publishing workflow, and a static site built with Docusaurus.
 
 **Approach:** Built this portfolio site with Markdown, Git, GitHub, and Docusaurus, and documented how it's set up. Each page is a Markdown file in a Git repository. I preview changes locally and publish them to GitHub Pages.
+
 **Key documentation decisions:**
 - Used Markdown to keep documentation portable, readable, and easy to maintain.
 - Organized documentation within a Docusaurus site to demonstrate structured navigation and publishing.
@@ -31,6 +32,7 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 portfolio-docs/
 ├── docs/
 │   ├── assets/
+│   │   ├── Kelly-Browne-Resume.pdf
 │   │   └── coffee-sales.csv
 │   ├── intro.md
 │   ├── sample-1-tableau-public-dashboard.md
@@ -42,11 +44,12 @@ portfolio-docs/
 ├── src/
 │   └── css/
 ├── static/img/
-│   	├── data-ingestion-workflow.png
-│   	├── step-1-connect-to-the-data.png
-│   	├── step-2-Build-a-chart-of-sales-over-time.png
-│   	├── step-3-Build-a-chart-of-sales-by-region.png
-│   	└── step-4-Build-the-dashboard.png
+│   ├── data-ingestion-workflow.png
+│   ├── step-1-connect-to-the-data.png
+│   ├── step-2-Build-a-chart-of-sales-over-time.png
+│   ├── step-3-Build-a-chart-of-sales-by-region.png
+│   ├── step-4-Build-the-dashboard.png
+│   └── step-5-Save-and-publish.png
 ├── docusaurus.config.js
 ├── sidebars.js
 ├── README.md
