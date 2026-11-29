@@ -23,6 +23,8 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 
 **Skills demonstrated:** Docs-as-code, Markdown/MDX, Git, GitHub, Docusaurus, documentation maintenance, and technical collaboration.
 
+**Source:** [github.com/kgbrowne24/portfolio-docs](https://github.com/kgbrowne24/portfolio-docs)
+
 
 ## Repository layout
 
