@@ -41,6 +41,11 @@ portfolio-docs/
 ├── src/
 │   └── css/
 ├── static/img/
+│   	├── data-ingestion-workflow.png
+│   	├── step-1-connect-to-the-data.png
+│   	├── step-2-Build-a-chart-of-sales-over-time.png
+│   	├── step-3-Build-a-chart-of-sales-by-region.png
+│   	└── step-4-Build-the-dashboard.png
 ├── docusaurus.config.js
 ├── sidebars.js
 ├── README.md
