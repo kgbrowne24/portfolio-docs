@@ -66,7 +66,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 <img
   src={stepOne}
-  alt="ableau Public data source page showing the five columns of coffee-sales.csv."
+  alt="Tableau Public data source page showing the five columns of coffee-sales.csv."
   style={{ width: '100%', height: 'auto' }}
 />
 
@@ -110,18 +110,18 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 <img
   src={stepFour}
   alt="Tableau Public dashboard named Coffee sales overview, with the sales by month line chart above the sales by region bar chart."
-  style={{ width: '100%', height: 'auto', marginBottom: '1.5rem' }}
+  style={{ width: '100%', height: 'auto' }}
 />
 
-<br />
 
-:::caution
-Publishing makes your dashboard public. The sample data is fictional, so it's safe to share."
-:::
 
 ## Step 5: Publish your dashboard
+<br />
+:::caution
+Publishing makes your dashboard public. The sample data is fictional, so it's safe to share.
+:::
 
-1. Click the blue **Publish** button in the top toolbar.
+1. Select the blue **Publish** button in the top toolbar.
 2. Enter a name for the workbook, such as **Coffee sales dashboard**, then select **Publish**.
 3. Open your Tableau Public profile to view the published dashboard.
 
