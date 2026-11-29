@@ -133,12 +133,12 @@ curl --request POST \
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `name` | string | Yes | Unique dataset name within the workspace |
-| `format` | string | Yes | Data format; this example supports `json` |
-| `records` | array | Yes | One or more records to ingest |
-| `transaction_id` | string | Yes | Unique transaction identifier |
-| `amount` | number | Yes | Transaction amount |
-| `currency` | string | Yes | Three-letter ISO currency code |
+| `records[].name` | string | Yes | Unique dataset name within the workspace |
+| `records[].format` | string | Yes | Data format; this example supports `json` |
+| `records[].records` | array | Yes | One or more records to ingest |
+| `records[].transaction_id` | string | Yes | Unique transaction identifier |
+| `records[].amount` | number | Yes | Transaction amount |
+| `records[].currency` | string | Yes | Three-letter ISO currency code |
 
 ### Example response
 
@@ -268,7 +268,7 @@ For production integrations:
 - Retry temporary failures such as HTTP 429, 502, 503, and 504 using exponential backoff.
 - Honor the `Retry-After` header when present.
 - Do not automatically retry invalid requests (HTTP 400) without correcting the payload.
-- Avoid automatically resubmitting ingestion requests unless the API supports idempotency, to prevent duplicate data.
+- Before retrying a submission, check whether the dataset or job already exists. Avoid automatically resubmitting ingestion requests unless the API supports idempotency, to prevent duplicate data.
 
 ## Integration checklist
 
