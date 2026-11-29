@@ -1,18 +1,4 @@
----
-title: "Sample 2: Docs-as-Code Site"
-sidebar_position: 2
-description: How this portfolio is built with Markdown, Git, pull requests, and Docusaurus on GitHub Pages.
----
-
-## About This Sample
-
-**Objective:** Demonstrate how a docs-as-code workflow supports collaborative documentation development, version control, and consistent publishing.
-
-**Audience:** Hiring managers and engineers reviewing my workflow. <br />
-
-**What it shows:** Markdown authoring, Git branches and pull requests, and a static site built with Docusaurus.
-
-**Approach:** Built this portfolio site with Markdown, Git, GitHub, and Docusaurus, and documented how it's set up. Each page is a Markdown file in a Git repository. I preview changes locally and publish them to GitHub Pages.
+		
 
 **Key documentation decisions:**
 - Used Markdown to keep documentation portable, readable, and easy to maintain.
@@ -137,10 +123,10 @@ import stepFive from '@site/static/img/step-5-Save-and-publish.png';
 
 ## Example pull request description
 
-**Title:** Add dashboard troubleshooting articles
+**Title:** Add screenshots and alt text to Sample 1
 
-**What changed:** Added three troubleshooting articles to `docs/` and linked them in the sidebar.
+**What changed:** Added a screenshot to each step of the Tableau Public guide, with descriptive alt text for each image.
 
-**Why:** Gives readers self-service steps for the most common dashboard problems.
+**Why:** Screenshots show readers what to expect at each step, and alt text makes the guide accessible to screen reader users.
 
-**How to review:** Run `npm start`, open the Sample 1, Troubleshooting Dashboard Problems section, and follow each procedure. Confirm that every step is accurate and that no links are broken.
+**How to review:** Run `npm start`, open Sample 1, and confirm each screenshot appears under its step and its alt text describes what it shows.
