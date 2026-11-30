@@ -169,6 +169,8 @@ curl --request GET \
 
 **If the job fails:** Open **Resolve failed jobs** to inspect error details. Do not automatically resubmit the same data unless the API guarantees safe retries or supports idempotency.
 
+**Related guide:** For a full walkthrough of submitting a dataset and monitoring the job, see [Sample 6: Integrate with the Meridian Data Platform API](./sample-6-meridian-api-integration-guide.md).
+
 :::note
 *The endpoint, permissions, and responses above are fictional examples and have not been validated against a live API.*
 ::: 

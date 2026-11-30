@@ -33,9 +33,10 @@ import workflowImage from '@site/static/img/data-ingestion-workflow.png';
 
 ## Overview
 
+The Meridian API enables applications and automated workflows to submit structured data for processing.
+
 This guide walks through a basic integration, from authenticating an API request to confirming a successful ingestion.
 
-The Meridian API enables applications and automated workflows to submit structured data for processing.
 
 A typical integration follows four steps:
 
@@ -273,6 +274,7 @@ The following table describes common API errors and recommended resolutions.
 | 401 | Unauthorized | Missing, invalid, or expired API key | Verify the API key and authentication header |
 | 403 | Forbidden | Insufficient API permissions | Confirm the key has the required scopes |
 | 404 | Not Found | Invalid dataset or job ID | Verify the resource ID and environment |
+| 409 | Conflict  | A dataset with this name already exists | Use a different name, or check the existing dataset before resubmitting |
 | 429 | Too Many Requests | API rate limit exceeded | Wait before retrying; use `Retry-After` when provided |
 | 500 | Internal Server Error | Unexpected server-side failure | Check the dataset or job status before retrying; contact support if the issue persists |
 | 503 | Service Unavailable | Service temporarily unavailable| Retry with backoff |
