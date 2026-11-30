@@ -15,7 +15,7 @@ description: A 45-minute training module with objectives, agenda, hands-on exerc
 
 **Length:** 45-60 minutes, instructor-led or self-guided. <br />
 
-**Prerequisites:** Git installed, a GitHub account, a text editor, and access to a terminal.<br />
+**Prerequisites:** Git installed, a GitHub account, a text editor, and access to a terminal (Terminal on macOS, or Git Bash or PowerShell on Windows).<br />
 
 **Approach:** Designed an introductory training module that combines plain-language explanations, practical command examples, and hands-on exercises. Organized the content progressively, introducing core concepts before asking learners to apply them.
 
@@ -39,13 +39,13 @@ By the end of this module, learners will be able to:
 
 ## Agenda
 
-| Time | Activity |
-| --- | --- |
-| 0–5 min | Introduction: Why docs teams use Git |
-| 5–15 min | Demo: fork, clone, branch, edit, commit|
-| 15–30 min | Hands-on exercise: fix a typo in a practice repo |
-| 30–40 min | Pull requests and review |
-| 40–45 min | Knowledge check and questions |
+| Time      | Activity                                         |
+| --------- | ------------------------------------------------ |
+| 0–5 min   | Introduction: Why docs teams use Git             |
+| 5–20 min  | Demo: fork, clone, branch, edit, commit          |
+| 20–40 min | Hands-on exercise: fix a typo in a practice repo |
+| 40–55 min | Pull requests and review                         |
+| 55–60 min | Knowledge check and questions                    |
 
 
 ## 1. Introduction: Why docs teams use Git
@@ -81,7 +81,7 @@ Git enables documentation teams to:
 - Coordinate documentation updates with software releases.
 
 
-## 2. Demo: Clone, branch, edit, commit
+## 2. Demo: Fork, clone, branch, edit, commit
 
 In this demonstration, you'll follow a basic Git workflow to understand how documentation changes are recorded locally.
 
@@ -191,7 +191,7 @@ You've identified a typo in a project's README file. Your task is to correct it 
 
 If you completed the demonstration, continue working in your local `git-practice` repository.
 
-Otherwise, fork and clone the [Git practice repository](https://github.com/kgbrowne24/git-practice) using the instructions in the previous section.
+Otherwise, set up Git, then fork and clone the [Git practice repository](https://github.com/kgbrowne24/git-practice) using the instructions in the previous section.
 
 Make sure you're on the main branch:
 
@@ -206,17 +206,20 @@ Create a branch using your name. Replace `your-name` with your own name, using l
 ```bash
 git switch -c your-name-typo-fix
 ```
+
 ### Step 3: Correct the typo
 
 1. Open `README.md` in your text editor.
-2. Locate and correct the misspelled word.
-3. Save the file.
+2. Find the typo in the **Your task** section. There is one misspelled word.
+3. Correct the word and save the file.
 
 Review your changes:
 
 ```bash
 git diff
 ```
+
+**Expected result:** Git shows one line removed (marked with a minus sign) and one line added (marked with a plus sign). The only difference between them is the corrected word.
 
 ### Step 4: Stage and commit your change
 
