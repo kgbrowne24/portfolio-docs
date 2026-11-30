@@ -1,7 +1,7 @@
 ---
 title: "Sample 4: Git Basics for Documentation Writers"
 sidebar_position: 4
-description: A 45-minute training module with objectives, agenda, hands-on exercise, job aid, and knowledge check.
+description: A 45-60 minute training module with objectives, agenda, hands-on exercise, job aid, and knowledge check.
 ---
 
 
