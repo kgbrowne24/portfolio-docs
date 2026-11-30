@@ -11,9 +11,11 @@ description: A 45-minute training module with objectives, agenda, hands-on exerc
 
 **Audience:** Technical writers new to docs-as-code workflows. <br />
 
-**Length:** 45 minutes, instructor-led or self-guided. <br />
+**Tools:** Git, GitHub, Terminal, Visual Studio Code. <br/>
 
-**Prerequisites:** Git installed, a GitHub account, and a text editor. <br />
+**Length:** 45-60 minutes, instructor-led or self-guided. <br />
+
+**Prerequisites:** Git installed, a GitHub account, a text editor, and access to a terminal.<br />
 
 **Approach:** Designed an introductory training module that combines plain-language explanations, practical command examples, and hands-on exercises. Organized the content progressively, introducing core concepts before asking learners to apply them.
 
@@ -40,7 +42,7 @@ By the end of this module, learners will be able to:
 | Time | Activity |
 | --- | --- |
 | 0–5 min | Introduction: Why docs teams use Git |
-| 5–15 min | Demo: clone, branch, edit, commit |
+| 5–15 min | Demo: fork, clone, branch, edit, commit|
 | 15–30 min | Hands-on exercise: fix a typo in a practice repo |
 | 30–40 min | Pull requests and review |
 | 40–45 min | Knowledge check and questions |
@@ -95,8 +97,8 @@ git config --global user.email "you@example.com"
 ### Step 1: Fork the repository
 
 1. Open the [Git practice repository](https://github.com/kgbrowne24/git-practice).
-2. Click **Fork** in the upper-right corner.
-3. Click **Create fork**.
+2. Select **Fork** in the upper-right corner.
+3. Select **Create fork**.
 
 You now have a copy of the repository in your own GitHub account.
 
@@ -199,12 +201,11 @@ git switch main
 
 ### Step 2: Create a working branch
 
-Create a branch using your name. Replace `your-name` with your own name:
+Create a branch using your name. Replace `your-name` with your own name, using lowercase letters and hyphens and no spaces (for example, `kelly-browne`):
 
 ```bash
 git switch -c your-name-typo-fix
 ```
-
 ### Step 3: Correct the typo
 
 1. Open `README.md` in your text editor.
@@ -234,6 +235,14 @@ git push -u origin your-name-typo-fix
 
 If prompted, authenticate with GitHub.
 
+:::note[Signing in to GitHub]
+The first time you push, Git asks for your GitHub username and a password. GitHub doesn't accept your account password here, so use a personal access token:
+
+1. On GitHub, go to **Settings > Developer settings > Personal access tokens > Tokens (classic)**.
+2. Select **Generate new token (classic)**, name it, and check the **repo** box.
+3. Copy the token right away, since GitHub only shows it once, and paste it when Git asks for your password.
+:::
+
 ### Verify your work
 
 Open your fork on GitHub and confirm that:
@@ -245,10 +254,6 @@ Open your fork on GitHub and confirm that:
 
 Your change is now ready for review.
 
-:::note
-If Git asks for a password when you push, use a personal access token. GitHub no longer accepts account passwords for Git operations.
-:::
-
 
 ## 4. Pull requests and review
 
@@ -259,7 +264,7 @@ For documentation teams, pull requests provide an opportunity to verify technica
 ### Step 1: Open a pull request
 
 1. Navigate to your fork on GitHub.
-2. Click **Compare & pull request** for your working branch. If the banner is unavailable, use the **Pull requests** tab to create a new pull request.
+2. Select **Compare & pull request** for your working branch. If the banner is unavailable, use the **Pull requests** tab to create a new pull request.
 3. Verify the source and destination branches:
 
    | Setting | Value |
@@ -271,7 +276,7 @@ For documentation teams, pull requests provide an opportunity to verify technica
 
 4. Enter a descriptive title, such as `Fix typo in README`.
 5. Add a brief description explaining your change.
-6. Click **Create pull request**.
+6. Select **Create pull request**.
 
 ### Step 2: Review your changes
 
@@ -310,7 +315,7 @@ Practice pull requests in this repository are closed without merging so the exer
 | Create and switch to a new branch | `git switch -c <branch-name>` |
 | See which files I've changed | `git status` |
 | Stage a file for commit | `git add <file>` |
-| Save my staged changes | `git commit -m 'Describe the change'` |
+| Save my staged changes | `git commit -m "Describe the change"` |
 | Send my branch to GitHub | `git push -u origin <branch-name>` |
 | Get the latest changes | `git pull` |
 | View unstaged changes to tracked files  | `git diff` |
@@ -328,6 +333,7 @@ Practice pull requests in this repository are closed without merging so the exer
 3. What is a pull request for?
 4. Why is a clear commit message useful?
 5. After you run `git commit`, is your change on GitHub yet?
+6. What's the difference between Git and GitHub?
 
 **Answers**
 
@@ -336,3 +342,4 @@ Practice pull requests in this repository are closed without merging so the exer
 3. Asking teammates to review your changes before they're merged.
 4. It helps reviewers and future you understand what changed and why.
 5. No. You need to run `git push` to send it to GitHub.
+6. Git tracks changes on your computer; GitHub hosts repositories online and adds collaboration tools.
