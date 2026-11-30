@@ -1,7 +1,7 @@
 ---
 title: "Sample 2: Docs-as-Code Site"
 sidebar_position: 2
-description: How this portfolio is built with Markdown, Git, pull requests, and Docusaurus on GitHub Pages.
+description: "How this portfolio is built with Markdown, Git, and Docusaurus on GitHub Pages."
 ---
 
 ## About This Sample
@@ -9,6 +9,8 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 **Objective:** Demonstrate how a docs-as-code workflow supports collaborative documentation development, version control, and consistent publishing.
 
 **Audience:** Hiring managers and engineers reviewing my workflow. <br />
+
+**Tools:** Markdown/MDX, Git, GitHub, GitHub Pages, Docusaurus, Node.js
 
 **What it shows:** Markdown authoring, a Git-based publishing workflow, and a static site built with Docusaurus.
 
@@ -21,7 +23,7 @@ description: How this portfolio is built with Markdown, Git, pull requests, and 
 - Applied consistent formatting and content organization to improve maintainability.
 - Used GitHub to make the documentation source accessible alongside the published site.
 
-**Skills demonstrated:** Docs-as-code, Markdown/MDX, Git, GitHub, Docusaurus, documentation maintenance, and technical collaboration.
+**Skills demonstrated:** Docs-as-code workflows, version control, static site publishing, documentation maintenance, and technical collaboration.
 
 **Source:** [github.com/kgbrowne24/portfolio-docs](https://github.com/kgbrowne24/portfolio-docs)
 
@@ -77,7 +79,7 @@ https://kgbrowne24.github.io/portfolio-docs/
 
 - Each sample is a Markdown file in `docs/`.
 - I edit Markdown files locally, preview with npm start, and publish with Git.
-- I publish the site with `GIT_USER=kgbrowne24 npm run deploy`.
+- I publish the site with `GIT_USER=kgbrowne24 `npm run deploy`.
 ```
 
 ## Site configuration (excerpt)
