@@ -83,6 +83,15 @@ Git enables documentation teams to:
 
 In this demonstration, you'll follow a basic Git workflow to understand how documentation changes are recorded locally.
 
+### Set up Git (first time only)
+
+Tell Git who you are, so your commits carry your name. Use the email address on your GitHub account:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
 ### Step 1: Fork the repository
 
 1. Open the [Git practice repository](https://github.com/kgbrowne24/git-practice).
