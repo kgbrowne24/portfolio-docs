@@ -16,8 +16,6 @@ A task-based REST API integration guide that walks developers through authentica
 
 **Tools:** cURL, JSON, Markdown, and Docusaurus.
 
-*This sample uses a fictional API. Requests and responses are illustrative and have not been validated against a live service.*
-
 
 :::note
 *This sample uses a fictional API. Requests and responses are illustrative and have not been validated against a live service.*
@@ -270,4 +268,3 @@ Before moving your integration to production, verify that:
 
 ---
 
-*Portfolio demonstration — Fictional API and illustrative responses.*
