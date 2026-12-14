@@ -52,7 +52,7 @@ A typical integration follows four steps:
 **Base URL**: `https://api.example.com/v1`
 
 :::note
-*Replace the base URL in each example with the endpoint for your environment..*
+*Replace the base URL in each example with the endpoint for your environment.*
 :::
 
 
