@@ -338,11 +338,16 @@ Practice pull requests in this repository are closed without merging so the exer
 5. After you run `git commit`, is your change on GitHub yet?
 6. What's the difference between Git and GitHub?
 
-**Answers**
 
-1. Work on changes without affecting the main version of the files.
-2. `git status`
-3. Asking teammates to review your changes before they're merged.
-4. It helps reviewers and future you understand what changed and why.
-5. No. You need to run `git push` to send it to GitHub.
-6. Git tracks changes on your computer; GitHub hosts repositories online and adds collaboration tools.
+<details>
+  <summary>**Answers**</summary>
+  1. Work on changes without affecting the main version of the files.
+  2. `git status`
+  3. Asking teammates to review your changes before they're merged.
+  4. It helps reviewers and future you understand what changed and why.
+  5. No. You need to run `git push` to send it to GitHub.
+  6. Git tracks changes on your computer; GitHub hosts repositories online and adds collaboration tools.
+</details>
+
+
+
