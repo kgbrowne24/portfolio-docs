@@ -60,9 +60,6 @@ A typical integration follows four steps:
 
 Meridian uses API keys to authenticate requests. Include your API key in the `Authorization` header using the Bearer authentication scheme.
 
-:::tip
-*For security, store your key in an environment variable rather than embedding it directly in scripts.*
-:::
 
 
 **macOS or Linux**
@@ -80,7 +77,10 @@ All subsequent requests use the environment variable.
 Authorization: Bearer <your-api-key>
 ```
 
-Never commit API keys to source control or include them in application logs.
+:::tip
+*For security, never commit API keys to source control or include them in application logs.*
+:::
+
 
 ## Step 2: Submit a dataset
 
