@@ -74,7 +74,7 @@ Each page received a recommended action: **keep**, **revise**, **merge**, **spli
 
 ## 3. Information architecture: before and after
 
-### Before: feature- and team-oriented navigation
+### Before: feature and team-oriented navigation
 
 ```text
 Documentation
@@ -176,7 +176,7 @@ curl --request GET \
 ::: 
 
 
-### What changed—and why
+### What changed, and why
 
 | Before | After | Benefit to evaluate |
 | --- | --- | --- |
