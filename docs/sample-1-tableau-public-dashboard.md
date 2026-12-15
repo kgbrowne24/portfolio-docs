@@ -11,34 +11,20 @@ import stepFive from '@site/static/img/step-5-Save-and-publish.png';
 
 ## About This Sample
 
-**Objective:** Show how I write task-based help content that takes a new user from a data file to a finished dashboard in a business intelligence tool.
+A task-based help center guide that takes new Tableau Public users from connecting to a data source to building and publishing an interactive dashboard.
 
-**Audience:** New Tableau Public users with no prior experience
-
-**Goal:** Build and publish a two-chart dashboard in about 20 minutes
-
-**Tools:** Tableau Public web authoring (free, runs in a browser) and a small sample CSV file
-
-**Tested with:** Tableau Public web authoring, November 2026.
-
-**Approach:** I wrote this guide after completing the workflow myself. I used a short fictional dataset that readers can download, so everyone works with the same data and sees the same results. I split the task into five steps (connect to data, build sales over time chart, build sales by region chart, assemble a dashboard, publish) and ended each step with a visible result, so readers can stop and resume without losing their place.
-
-**Key documentation decisions:**
-
-- **Started with the reader's goal.** Headings describe what the reader is doing, such as "Build a dashboard," instead of naming product features.
-- **Required no installation.** The guide uses web authoring, so readers need only a free account and a browser.
-- **Supplied the data.** A small downloadable file means readers don't have to find or clean a dataset before they begin.
-- **Matched the interface exactly.** Button, menu, and field names appear in bold, in the order readers will see them.
-- **Planned for common problems.** The troubleshooting section covers the issues a new user is most likely to hit.
-- **Warned about public data.** Anything published to Tableau Public is visible to everyone, so the guide says so before the publish step.
+**Audience:** New Tableau Public users with no prior experience.
 
 **Skills demonstrated:** User documentation, procedural writing, task-based information design, technical editing, and business intelligence concepts.
 
----
+**Tools:** Tableau Public, Markdown, and Docusaurus.
+
+**Tested with:** Tableau Public web authoring, November 2026.
+
 
 ## Before you begin
 
-You need a free Tableau Public account and the sample data file. You don't need to install anything.
+This guide takes approximately 20 minutes to complete. You'll need a free Tableau Public account and the sample data file. No software installation is required.
 
 1. Go to [public.tableau.com](https://public.tableau.com) and select **Sign Up** to create a free account. Activate it using the email Tableau sends you.
 2. Download the sample file: [coffee-sales.csv](./assets/coffee-sales.csv).
@@ -74,9 +60,8 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 1. Drag **Order Date** to **Columns**.
 2. Select the arrow on the **Order Date** field and choose **Month**. Choose the version that shows month names, not the version that shows only month numbers.
-3. Drag **Sales** to **Rows**.
-4. Tableau draws a line chart of sales by month.
-5. Right-click the **Sheet 1** tab, choose **Rename**, and enter **Sales by month**.
+3. Drag **Sales** to **Rows**. (Tableau draws a line chart of sales by month.)
+4. Right-click the **Sheet 1** tab, choose **Rename**, and enter **Sales by month**.
 
 <img
   src={stepTwo}
@@ -104,7 +89,7 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 2. Drag **Sales by month** from the sheet list into the dashboard area.
 3. Drag **Sales by region** below it.
 4. Select the **Sales by region** chart, then select the **Use as Filter** icon (a funnel) in the chart's top-right corner.
-5. Select a bar. The **Sales by month** chart updates to show only that selection. Select the same bar again to clear it.
+5. Select a bar. (The **Sales by month** chart updates to show only that selection. Select the same bar again to clear it.)
 6. Rename the dashboard **Coffee sales overview**.
 
 <img
@@ -115,8 +100,9 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 
 
-## Step 5: Publish your dashboard
+## Step 5: Publish the dashboard
 <br />
+
 :::caution
 Publishing makes your dashboard public. The sample data is fictional, so it's safe to share.
 :::
@@ -131,19 +117,29 @@ Publishing makes your dashboard public. The sample data is fictional, so it's sa
   style={{ width: '100%', height: 'auto' }}
 />
 
-You can share your dashboard by copying the link from your browser.
+You can share the dashboard by copying the link from your browser.
 
 ## Troubleshooting
 
-- **My file won't upload.** Check that the file ends in `.csv` and wasn't changed when you opened it in a spreadsheet program. Download it again if needed.
-- **Order Date shows as text, not a date.** On the data source page, select the data type icon next to **Order Date** and choose **Date**.
-- **My line chart shows one point per year.** Change **Order Date** to **Month**, as described in Step 2.
-- **The filter doesn't change the other chart.** Select the **Sales by region** chart in the dashboard and confirm that the **Use as Filter** icon is turned on.
-- **I don't see Web Authoring.** Confirm that you're signed in and that you activated your account from the email Tableau sent.
+| Problem | Resolution |
+| --- | --- |
+| **The file won't upload**. | Verify that the file has a `.csv` extension. Download the sample file again if necessary. |
+| **Order Date appears as text**. | On the data source page, select the data type icon next to **Order Date** and choose **Date**. |
+| **The line chart shows one point per year**. | Change **Order Date** to **Month**, as described in Step 2. |
+| **The filter doesn't update the other chart**. | Select the **Sales by region** chart and verify that **Use as Filter** is enabled. |
+| **Web Authoring is unavailable**. | Verify that you're signed in and have activated your account. |
 
-## Next steps
+
+## View the finished dashboard
 
 See the finished dashboard on [Tableau Public](https://public.tableau.com/app/profile/kelly.browne3199/viz/Coffeesalesdashboard_17956340453150/Coffeesalesoverview). <br />
 
-To keep practicing, add a third chart that shows the quantity sold by product category. Use the same steps as Step 3, but put **Quantity** on **Rows** instead of **Sales**. Then add the new sheet to your dashboard.
+:::tip
+To keep practicing
+- Add a third chart that shows the quantity sold by product category. 
+- Use the same steps as Step 3 above, but put **Quantity** on **Rows** instead of **Sales**.
+- Then add the new sheet to your dashboard and **Publish** to view the new chart in dashboard.
+:::
+
+
 

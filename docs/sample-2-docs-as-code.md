@@ -54,23 +54,34 @@ portfolio-docs/
 ```markdown
 # Kelly Browne | Documentation Portfolio
 
-Writing samples for technical documentation, help center content, and training.
+Writing samples demonstrating technical documentation, content strategy, troubleshooting, and training.
 
-## View the site
+**View the portfolio:** https://kgbrowne24.github.io/portfolio-docs/
 
-https://kgbrowne24.github.io/portfolio-docs/
+My professional work is confidential, so these samples use public or fictional subjects.
 
-## Run it locally
+## Samples
 
-1. Install a current LTS version of Node.js.
-2. Clone this repository and run `npm install`.
-3. Run `npm start`. The site opens at http://localhost:3000/portfolio-docs/.
+1. Help center guide: Building a dashboard in Tableau Public
+2. Docs-as-code site: Building and publishing this portfolio
+3. Troubleshooting knowledge base: Home Wi-Fi
+4. Training module: Git basics for documentation writers
+   - [Hands-on practice repository](https://github.com/kgbrowne24/git-practice)
+5. Content audit and information architecture case study
+6. API integration guide: Fictional data platform
+
+## Built with
+
+Markdown/MDX, Docusaurus, Git, GitHub, and GitHub Pages.
 
 ## How I work
 
-- Each sample is a Markdown file in `docs/`.
-- I edit Markdown files locally, preview with npm start, and publish with Git.
-- I publish the site with `GIT_USER=kgbrowne24 `npm run deploy`.
+- Author and maintain content in Markdown/MDX.
+- Organize documentation using Docusaurus navigation and configuration.
+- Preview and validate changes locally before publishing.
+- Track changes using Git and GitHub.
+- Publish documentation through GitHub Pages.
+
 ```
 
 ## Site configuration (excerpt)
@@ -119,15 +130,7 @@ import stepFive from '@site/static/img/step-5-Save-and-publish.png';
 
 ## About This Sample
 
-**Objective:** Show how I write task-based help content that takes a new user from a data file to a finished dashboard in a business intelligence tool.
-
-**Audience:** New Tableau Public users with no prior experience
-
-**Goal:** Build and publish a two-chart dashboard in about 20 minutes
-
-**Tools:** Tableau Public web authoring (free, runs in a browser) and a small sample CSV file
-
-**Tested with:** Tableau Public web authoring, November 2026.
+A task-based help center guide that takes new Tableau Public users from connecting to a data source to building and publishing an interactive dashboard.
 ```
 
 ## Example pull request description
