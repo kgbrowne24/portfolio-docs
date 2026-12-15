@@ -110,7 +110,6 @@ Documentation
 
 > Processing states show what is happening with jobs. Jobs can be pending, running, completed, or failed. The jobs interface contains information about the state of each job. Users should check the interface to see if their jobs are done. If a job fails, review the errors and try again.
 
-**Issues identified:** The title describes a concept rather than a task; the text gives no location, prerequisite, procedure, or completion criterion; and “try again” may be unsafe for non-idempotent submissions.
 
 ### After: “Check job status” (proposed replacement)
 
