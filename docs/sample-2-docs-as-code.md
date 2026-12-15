@@ -142,3 +142,7 @@ A task-based help center guide that takes new Tableau Public users from connecti
 **Why:** Screenshots show readers what to expect at each step, and alt text makes the guide accessible to screen reader users.
 
 **How to review:** Run `npm start`, open Sample 1, and confirm each screenshot appears under its step and its alt text describes what it shows.
+
+:::tip
+**For hands-on practice with Git and the pull request workflow**, see [Sample 4: Git Basics](./sample-4-git-basics).
+:::
