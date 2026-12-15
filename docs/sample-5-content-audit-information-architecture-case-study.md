@@ -13,9 +13,7 @@ A documentation case study demonstrating how a content audit and information arc
 
 **Tools:** Markdown/MDX and Docusaurus.
 
-:::note
-*Portfolio sample based on a fictional data platform. Findings and recommendations are illustrative; improvements have not been measured against a live documentation site.*
-:::
+*This sample is based on a fictional data platform. Findings and recommendations are illustrative and have not been validated against a live documentation site.*
 
 
 ## Project overview
@@ -37,7 +35,7 @@ I assessed the sample pages against five criteria:
 | Redundancy | Does content duplicate or conflict with another page? |
 | Maintenance | Is ownership or review status clear enough to support updates? |
 
-Each page received a recommended action: **keep**, **revise**, **merge**, **split**, **move**, **distribute**, or **retire**.
+Recommended actions include **keep**, **revise**, **merge**, **split**, **move**, **distribute**, and **retire**. Pages may require a combination of actions.
 
 ## 2. Content inventory
 
@@ -52,14 +50,14 @@ Each page received a recommended action: **keep**, **revise**, **merge**, **spli
 | 07 | Processing States | Explains status values without showing how to check them | Revise | Monitor jobs / Check job status |
 | 08 | Job Errors | Troubleshooting separated from job status workflow | Move and revise | Monitor jobs / Resolve failed jobs |
 | 09 | API Basics | Authentication and request conventions buried in prose | Revise | API reference / API conventions |
-| 10 | Roles Matrix | Useful reference but difficult to discover | Move | Security / Roles and permissions |
+| 10 | Roles Matrix | Useful reference but difficult to discover | Move and merge | Security / Roles and permissions |
 | 11 | FAQ | Mixed questions repeat several task pages | Distribute; retire shell | Relevant task pages |
 | 12 | Legacy Connector Setup | Uses a discontinued integration pattern in the scenario | Retire with redirect | Connect data / Configure a source |
 
 
 ## 3. Information architecture: before and after
 
-### Before: feature and team-oriented navigation
+### Before: flat, feature-oriented navigation
 
 ```text
 Documentation
@@ -79,7 +77,7 @@ Documentation
 
 **Problems:** All pages compete at the same level; related tasks are separated; vague labels require users to guess; and deprecated content remains alongside current instructions.
 
-### After: user task guide
+### After: task-oriented navigation
 
 ```text
 Documentation
@@ -101,7 +99,7 @@ Documentation
     └── API conventions
 ```
 
-**Benefits:** The new top-level categories reflect tasks and questions users bring to the site. Action-oriented page titles clarify expected outcomes. Reference material remains available but does not interrupt the primary onboarding and ingestion paths.
+**Expected Benefits:** The new top-level categories reflect tasks and questions users bring to the site. Action-oriented page titles clarify expected outcomes. Reference material remains available but does not interrupt the primary onboarding and ingestion paths.
 
 
 ## 4. Example rewrite: from feature description to task guide
@@ -119,8 +117,8 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 
 **Before you begin**
 
-- Obtain the `job_id` returned by the dataset submission request
-- Configure an API key with the `jobs:read` permission
+- Obtain the `job_id` returned by the dataset submission request.
+- Obtain an API key with the `jobs:read` permission and set the `MERIDIAN_API_KEY` environment variable.
 
 **Procedure**
 
@@ -149,21 +147,12 @@ curl --request GET \
 }
 ```
 
-**Expected result:** The job reports `completed`, and the processed record count is consistent with the submitted dataset.
+**Expected result:** The job reports `completed`, the processed record count matches the submitted dataset, and `failed_records` is `0`.
 
 **If the job fails:** Open **Resolve failed jobs** to inspect error details. Do not automatically resubmit the same data unless the API guarantees safe retries or supports idempotency.
 
 **Related guide:** For a full walkthrough of submitting a dataset and monitoring the job, see [Sample 6: Integrate with the Meridian Data Platform API](./sample-6-meridian-api-integration-guide.md).
 
-### What changed, and why
-
-| Before | After | Benefit to evaluate |
-| --- | --- | --- |
-| Concept-focused title | “Check job status” | Clearer task recognition |
-| Descriptive paragraph | Prerequisites and numbered procedure | More actionable instructions |
-| No technical example | Request and sample response | Easier implementation |
-| “Try again” | Conditional failure guidance | Lower risk of duplicate ingestion |
-| No success criterion | Explicit expected result | Easier verification |
 
 ## 5. Proposed implementation plan
 
@@ -184,6 +173,4 @@ Because this is a hypothetical redesign, the following are **proposed measures**
 | Improve maintenance | Percentage of pages with an owner and review date | Documentation metadata audit |
 | Reduce dead ends | Broken-link count and navigation exits | Link checker and analytics, where available |
 
-## Limitations
 
-This is a conceptual portfolio exercise, not a report of work performed for a real client. The inventory is intentionally small, the platform is fictional, and the recommended structure has not been validated with actual users. A real project would require stakeholder interviews, technical review, analytics, and usability testing before rollout.

@@ -2,7 +2,6 @@
 title: "Sample 2: Docs-as-Code Site"
 sidebar_position: 2
 description: "How this portfolio is built with Markdown, Git, and Docusaurus on GitHub Pages."
----
 ## About This Sample
 
 A working documentation site demonstrating a docs-as-code approach to authoring, organizing, versioning, and publishing technical content.
@@ -11,11 +10,9 @@ A working documentation site demonstrating a docs-as-code approach to authoring,
 
 **Skills demonstrated:** Docs-as-code, documentation management, version control, and static site publishing.
 
-**Tools:** Markdown/MDX, Docusaurus, Git, GitHub, and GitHub Pages.
+**Tools:** Markdown/MDX, VS Code, Terminal, Docusaurus, Git, GitHub, and GitHub Pages.
 
 [View the GitHub repository](https://github.com/kgbrowne24/portfolio-docs).
-
-**Source:** [github.com/kgbrowne24/portfolio-docs](https://github.com/kgbrowne24/portfolio-docs)
 
 
 ## Repository layout
@@ -25,9 +22,8 @@ portfolio-docs/
 ├── docs/
 │   ├── assets/
 │   │   ├── Kelly-Browne-Resume-dec.pdf
-│   │   ├── Kelly-Browne-Resume-rev.pdf
 │   │   └── coffee-sales.csv
-│   ├── intro.md
+│   ├── intro.mdx
 │   ├── sample-1-tableau-public-dashboard.md
 │   ├── sample-2-docs-as-code.md
 │   ├── sample-3-wifi-troubleshooting.md
@@ -135,14 +131,16 @@ A task-based help center guide that takes new Tableau Public users from connecti
 
 ## Example pull request description
 
+The following example demonstrates how documentation changes can be communicated in a pull request.
+
 **Title:** Add screenshots and alt text to Sample 1
 
 **What changed:** Added a screenshot to each step of the Tableau Public guide, with descriptive alt text for each image.
 
 **Why:** Screenshots show readers what to expect at each step, and alt text makes the guide accessible to screen reader users.
 
-**How to review:** Run `npm start`, open Sample 1, and confirm each screenshot appears under its step and its alt text describes what it shows.
+**How to review:** Preview Sample 1 locally and verify screenshot placement, accuracy, and descriptive alt text.
 
 :::tip
-**For hands-on practice with Git and the pull request workflow**, see [Sample 4: Git Basics](./sample-4-git-basics).
+For hands-on practice with Git and the pull request workflow, see [Sample 4: Git Basics](./sample-4-git-basics-training.md).
 :::

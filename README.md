@@ -14,18 +14,18 @@ My professional work is confidential, so these samples use public or fictional s
 4. Training module: Git basics for documentation writers
    - [Hands-on practice repository](https://github.com/kgbrowne24/git-practice)
 5. Content audit and information architecture case study
-6. API integration guide: Fictional data platform
+6. API integration guide: Meridian Data Platform (fictional)
 
 ## Built with
 
-Markdown/MDX, Docusaurus, Git, GitHub, and GitHub Pages.
+Markdown/MDX, VS Code, Docusaurus, Git, GitHub, and GitHub Pages.
 
 ## How I work
 
-- Author and maintain content in Markdown/MDX.
+- Author and maintain content in Markdown/MDX using VS Code.
 - Organize documentation using Docusaurus navigation and configuration.
-- Preview and validate changes locally before publishing.
-- Track changes using Git and GitHub.
+- Build, preview, and validate changes locally before publishing.
+- Use Git commands in the terminal to track, commit, and push changes.
 - Publish documentation through GitHub Pages.
 
 ## Contact

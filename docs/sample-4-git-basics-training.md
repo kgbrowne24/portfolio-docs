@@ -7,35 +7,29 @@ description: A 45-60 minute training module with objectives, agenda, hands-on ex
 
 ## About This Sample
 
-**Objective:** Demonstrate how to develop task-oriented technical training that helps beginners learn foundational Git concepts and workflows.
+An introductory training module that teaches documentation writers how to use Git and GitHub to manage, track, and submit documentation changes for review.
 
-**Audience:** Technical writers new to docs-as-code workflows. <br />
+**Audience:** Technical writers new to docs-as-code workflows.
 
-**Tools:** Git, GitHub, Terminal, Visual Studio Code. <br/>
+**Skills demonstrated:** Technical training, instructional content development, developer education, and task-based documentation.
 
-**Length:** 45-60 minutes, instructor-led or self-guided. <br />
+**Tools:** Git, GitHub, Terminal, and Visual Studio Code.
 
-**Prerequisites:** Git installed, a GitHub account, a text editor, and access to a terminal (Terminal on macOS, or Git Bash or PowerShell on Windows).<br />
+**Duration:** 60 minutes, instructor-led or self-guided.
 
-**Approach:** Designed an introductory training module that combines plain-language explanations, practical command examples, and hands-on exercises. Organized the content progressively, introducing core concepts before asking learners to apply them.
+**Prerequisites:** Git installed, a GitHub account, a text editor, and access to a terminal.
 
-**Key documentation decisions:**
-- Used accessible language to explain unfamiliar technical concepts without oversimplifying them.
-- Sequenced the material from foundational concepts to practical Git workflows.
-- Included command-line examples to reinforce learning through application.
-- Structured the training around tasks learners are likely to perform in a real development environment.
-- Incorporated hands-on practice to help learners build confidence using Git.
-
-**Skills demonstrated:** Technical training, instructional design, developer education, task-based documentation, and technical communication.
+[View the Git practice repository](https://github.com/kgbrowne24/git-practice).
 
 ## Learning objectives
 
 By the end of this module, learners will be able to:
 
-- Explain what version control is and why docs teams use it
-- Clone a repository and create a branch
-- Edit a Markdown file, then commit and push the change
-- Open a pull request for review
+- Explain what version control is and why documentation teams use it.
+- Fork and clone a repository and create a branch.
+- Edit a Markdown file, then stage, commit, and push the change.
+- Open a pull request for review.
+
 
 ## Agenda
 
@@ -70,15 +64,6 @@ Git tracks and manages changes to files on your computer. GitHub hosts Git repos
 | Push | Sends local commits to a remote repository. |
 | Pull request (PR) | A request to review and merge changes. |
 
-### Why it matters
-
-Git enables documentation teams to:
-
-- Track what changed, when, and by whom.
-- Work on updates independently.
-- Review changes before publication.
-- Recover previous versions of documentation.
-- Coordinate documentation updates with software releases.
 
 
 ## 2. Demo: Fork, clone, branch, edit, commit
@@ -87,7 +72,7 @@ In this demonstration, you'll follow a basic Git workflow to understand how docu
 
 ### Set up Git (first time only)
 
-Tell Git who you are, so your commits carry your name. Use the email address on your GitHub account:
+Configure your Git identity so your commits are associated with your name and email address. Use your GitHub account email address or your GitHub-provided private email address:
 
 ```bash
 git config --global user.name "Your Name"
@@ -104,7 +89,7 @@ You now have a copy of the repository in your own GitHub account.
 
 ### Step 2: Clone your fork
 
-Open Terminal and run the following command, replacing `YOUR-USERNAME` with your GitHub username:
+Open terminal and run the following command, replacing `YOUR-USERNAME` with your GitHub username:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/git-practice.git
@@ -239,7 +224,10 @@ git push -u origin your-name-typo-fix
 If prompted, authenticate with GitHub.
 
 :::note[Signing in to GitHub]
-The first time you push, Git asks for your GitHub username and a password. GitHub doesn't accept your account password here, so use a personal access token:
+If prompted, authenticate with GitHub. Depending on your Git configuration, you may be asked to sign in through your browser or provide a personal access token.
+
+For help, see [Authenticating to GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github).
+:::
 
 1. On GitHub, go to **Settings > Developer settings > Personal access tokens > Tokens (classic)**.
 2. Select **Generate new token (classic)**, name it, and check the **repo** box.
@@ -316,17 +304,18 @@ Practice pull requests in this repository are closed without merging so the exer
 | --- | --- |
 | Copy a repository to my computer | `git clone <url>` |
 | Create and switch to a new branch | `git switch -c <branch-name>` |
-| See which files I've changed | `git status` |
+| Switch to an existing branch | `git switch <branch-name>` |
+| Switch to the main branch | `git switch main` |
+| See the status of my changes | `git status` |
+| View unstaged changes to tracked files | `git diff` |
 | Stage a file for commit | `git add <file>` |
-| Save my staged changes | `git commit -m "Describe the change"` |
+| Commit my staged changes | `git commit -m "Describe the change"` |
+| View the most recent commit | `git log -1` |
 | Send my branch to GitHub | `git push -u origin <branch-name>` |
-| Get the latest changes | `git pull` |
-| View unstaged changes to tracked files  | `git diff` |
-| Switch to the main branch | `git switch main`  |
-| View the most recent commit |  `git log -1` |
+| Retrieve and integrate remote changes | `git pull` |
 
 :::tip
-**Good commit messages** are short and say what changed and why. For example: *Fix broken link in setup guide*.
+Use short, descriptive commit messages. For example: *Fix broken link in setup guide*.
 :::
 
 ## Knowledge check

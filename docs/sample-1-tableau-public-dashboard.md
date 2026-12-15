@@ -59,9 +59,9 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 ## Step 2: Build a chart of sales over time
 
 1. Drag **Order Date** to **Columns**.
-2. Select the arrow on the **Order Date** field and choose **Month**. Choose the version that shows month names, not the version that shows only month numbers.
-3. Drag **Sales** to **Rows**. (Tableau draws a line chart of sales by month.)
-4. Right-click the **Sheet 1** tab, choose **Rename**, and enter **Sales by month**.
+2. Select the arrow on the **Order Date** field and choose **Month**. Choose the version that shows month names rather than month numbers.
+3. Drag **Sales** to **Rows**. Tableau draws a line chart showing sales by month.
+4. Right-click the **Sheet 1** tab, select **Rename**, and enter **Sales by month**.
 
 <img
   src={stepTwo}
@@ -101,13 +101,8 @@ Tableau Public makes everything you publish visible to anyone. Use only data tha
 
 
 ## Step 5: Publish the dashboard
-<br />
 
-:::caution
-Publishing makes your dashboard public. The sample data is fictional, so it's safe to share.
-:::
-
-1. Select the blue **Publish** button in the top toolbar.
+1. Select **Publish** in the top toolbar.
 2. Enter a name for the workbook, such as **Coffee sales dashboard**, then select **Publish**.
 3. Open your Tableau Public profile to view the published dashboard.
 
@@ -123,23 +118,12 @@ You can share the dashboard by copying the link from your browser.
 
 | Problem | Resolution |
 | --- | --- |
-| **The file won't upload**. | Verify that the file has a `.csv` extension. Download the sample file again if necessary. |
-| **Order Date appears as text**. | On the data source page, select the data type icon next to **Order Date** and choose **Date**. |
-| **The line chart shows one point per year**. | Change **Order Date** to **Month**, as described in Step 2. |
-| **The filter doesn't update the other chart**. | Select the **Sales by region** chart and verify that **Use as Filter** is enabled. |
-| **Web Authoring is unavailable**. | Verify that you're signed in and have activated your account. |
-
+| The file won't upload | Verify that the file has a `.csv` extension. Download the sample file again if necessary. |
+| Order Date appears as text | On the data source page, select the data type icon next to **Order Date** and choose **Date**. |
+| The line chart shows one point per year | Change **Order Date** to **Month**, as described in Step 2. |
+| The filter doesn't update the other chart | Select the **Sales by region** chart and verify that **Use as Filter** is enabled. |
+| Web Authoring is unavailable | Verify that you're signed in and have activated your account. |
 
 ## View the finished dashboard
 
-See the finished dashboard on [Tableau Public](https://public.tableau.com/app/profile/kelly.browne3199/viz/Coffeesalesdashboard_17956340453150/Coffeesalesoverview). <br />
-
-:::tip
-To keep practicing
-- Add a third chart that shows the quantity sold by product category. 
-- Use the same steps as Step 3 above, but put **Quantity** on **Rows** instead of **Sales**.
-- Then add the new sheet to your dashboard and **Publish** to view the new chart in dashboard.
-:::
-
-
-
+View the completed [Coffee sales dashboard on Tableau Public](https://public.tableau.com/app/profile/kelly.browne3199/viz/Coffeesalesdashboard_17956340453150/Coffeesalesoverview).

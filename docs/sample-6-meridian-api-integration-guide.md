@@ -14,27 +14,18 @@ A task-based REST API integration guide that walks developers through authentica
 
 **Skills demonstrated:** API documentation, developer documentation, information architecture, and technical visualization.
 
-**Tools:** cURL, JSON, Markdown, and Docusaurus.
+**Tools:** curl, JSON, Markdown, and Docusaurus.
 
-
-:::note
 *This sample uses a fictional API. Requests and responses are illustrative and have not been validated against a live service.*
-::: 
 
+
+## Overview
 
 ## Overview
 
 The Meridian API enables applications and automated workflows to submit structured data for processing.
 
-This guide explains how to submit a dataset and verify successful ingestion.
-
-
-A typical integration follows four steps:
-
-1. Authenticate using an API key.
-2. Submit a dataset for ingestion.
-3. Retrieve the ingestion job status.
-4. Verify that processing completed successfully.
+This guide explains how to submit a dataset, monitor its ingestion status, and verify that the data is available for downstream analytics.
 
 <img
   src={workflowImage}
@@ -55,30 +46,20 @@ A typical integration follows four steps:
 *Replace the base URL in each example with the endpoint for your environment.*
 :::
 
-
 ## Step 1: Configure authentication
 
-Meridian uses API keys to authenticate requests. Include your API key in the `Authorization` header using the Bearer authentication scheme.
+Meridian uses API keys to authenticate requests through the `Authorization` header using the Bearer authentication scheme.
 
-
-
-**macOS or Linux**
+Set the following environment variable, replacing `your-api-key` with your API key:
 
 ```bash
 export MERIDIAN_API_KEY="your-api-key"
 ```
 
-
-All subsequent requests use the environment variable.
-
-**Authentication header**
-
-```http
-Authorization: Bearer <your-api-key>
-```
+All subsequent requests reference this environment variable.
 
 :::tip
-*For security, never commit API keys to source control or include them in application logs.*
+Never commit API keys to source control or include them in application logs. For production integrations, use a secure secrets management solution.
 :::
 
 
@@ -176,11 +157,11 @@ curl --include --request GET \
 | `completed` | Ingestion completed successfully. |
 | `failed` | Ingestion failed. |
 
-If the job fails, review the `errors` array in the response to identify the failure reasons.
+If the job fails, review the `errors` array in the response to identify the cause.
 
-For automated integrations, poll the status endpoint every five seconds until the job reaches `completed` or `failed`. Increase the interval for long-running jobs and enforce a timeout.
+For automated integrations, poll the status endpoint at reasonable intervals until the job reaches `completed` or `failed`. Increase the interval for long-running jobs, respect API rate limits, and enforce a timeout.
 
-Once the job status is `completed`, proceed to Step 4.
+When the job status is `completed`, verify that `processed_records` matches the number of submitted records and `failed_records` is `0` before proceeding to Step 4.
 
 ## Step 4: Verify the dataset
 
@@ -212,8 +193,9 @@ Verify that:
 - `status` is `available`.
 - `record_count` matches the number of submitted records.
 
-The dataset is now available for use.
-If the record count is unexpected, review the job status and any record-level errors before retrying the request.
+If both conditions are met, the dataset is available for downstream analytics.
+
+If the record count is unexpected, review the ingestion job and any record-level errors before attempting to resubmit the data.
 
 
 
@@ -248,23 +230,9 @@ Include the `request_id` when contacting support.
 
 ### Retry recommendations
 
-- Retry GET requests that return HTTP 429, 500, or 503 using exponential backoff.
+- Retry GET requests that return HTTP 429, 500, or 503 using exponential backoff and a limited number of attempts.
 - Honor the `Retry-After` header when provided.
-- Before retrying a POST request, verify that the original submission did not create a dataset or job.
-
-## Integration checklist
-
-Before moving your integration to production, verify that:
-
-- [ ] API credentials are stored securely.
-- [ ] Authentication and required permissions are configured.
-- [ ] Dataset requests contain valid JSON.
-- [ ] Ingestion jobs are monitored to completion.
-- [ ] Processed record counts are verified.
-- [ ] API errors are handled appropriately.
-- [ ] Retry logic prevents unnecessary requests and duplicate ingestion.
-- [ ] Sensitive information is excluded from application logs.
+- Before retrying a POST request, confirm that the original submission did not create a dataset or job. If the outcome cannot be determined, do not automatically resubmit the request.
 
 
----
 
