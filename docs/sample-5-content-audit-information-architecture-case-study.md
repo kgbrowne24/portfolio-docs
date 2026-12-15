@@ -3,29 +3,15 @@ title: "Sample 5: Content Audit and Information Architecture Redesign"
 sidebar_position: 5
 description: A content audit, information architecture redesign, and documentation rewrite for a fictional data platform.
 ---
-
 ## About This Sample
 
-**Objective:** Demonstrate how a content audit and information architecture redesign can improve the clarity, organization, and usability of technical documentation.
+A documentation case study demonstrating how a content audit and information architecture redesign can improve documentation organization, findability, and usability.
 
-**Audience:** Developers integrating with the platform, data engineers configuring ingestion workflows, and administrators managing access
+**Audience:** Developers, data engineers, and platform administrators.
 
-**Goal:** Make documentation easier to navigate by reorganizing it around user tasks
+**Skills demonstrated:** Content strategy, information architecture, content auditing, technical editing, and documentation usability.
 
-**Tools:** Markdown/MDX, Docusaurus, tables and text-based navigation diagrams
-
-**Deliverables:** A content inventory of 12 fictional pages, editorial recommendations, a before-and-after navigation model, a task-based page rewrite, an implementation plan, and a measurement plan.
-
-**Approach:** Evaluated a fictional data platform's documentation for structural, editorial, and usability issues. Developed a content inventory, identified opportunities to consolidate and reorganize information, and proposed a revised navigation structure. Included a before-and-after content example to demonstrate how individual pages could be improved.
-
-**Key documentation decisions:**
-- Organized documentation around user tasks rather than internal product terminology.
-- Consolidated overlapping content to reduce duplication and maintenance overhead.
-- Revised page titles and navigation labels to improve discoverability.
-- Applied task-oriented writing principles to improve clarity and usability.
-- Defined success criteria for evaluating the proposed changes.
-
-**Skills demonstrated:** Content strategy, information architecture, content auditing, technical editing, documentation usability, and UX writing.
+**Tools:** Markdown/MDX and Docusaurus.
 
 :::note
 *Portfolio sample based on a fictional data platform. Findings and recommendations are illustrative; improvements have not been measured against a live documentation site.*
@@ -34,11 +20,10 @@ description: A content audit, information architecture redesign, and documentati
 
 ## Project overview
 
-**Scenario:** Meridian Data Platform provides tools for configuring data sources, ingesting datasets, managing access, and monitoring processing jobs. As the platform evolved, its documentation grew without a consistent structure. Related instructions appeared in multiple locations, page titles reflected internal team terminology, and users had difficulty identifying where to start.
+As the Meridian Data Platform evolved, its documentation grew without a consistent structure. Instructions were duplicated, page titles reflected internal terminology, and related tasks were scattered across the documentation site.
 
-**Project goal:** Evaluate a representative set of documentation pages and propose a task-oriented structure that helps developers and data engineers find the right instructions with fewer decisions.
+This case study evaluates 12 documentation pages and proposes a task-oriented navigation structure, content consolidation, and a representative page rewrite.
 
-**Scope:** A sample inventory of 12 fictional documentation pages, navigation redesign, and a representative content rewrite. 
 
 ## 1. Audit approach
 
@@ -54,7 +39,7 @@ I assessed the sample pages against five criteria:
 
 Each page received a recommended action: **keep**, **revise**, **merge**, **split**, **move**, **distribute**, or **retire**.
 
-## 2. Representative content inventory
+## 2. Content inventory
 
 | ID | Existing page | Observed issue | Recommended action | Proposed destination |
 | --- | --- | --- | --- | --- |
@@ -94,7 +79,7 @@ Documentation
 
 **Problems:** All pages compete at the same level; related tasks are separated; vague labels require users to guess; and deprecated content remains alongside current instructions.
 
-### After: user-task-oriented navigation
+### After: user task guide
 
 ```text
 Documentation
@@ -142,7 +127,7 @@ After submitting a dataset, check its ingestion job to confirm whether processin
 
 1. Send a `GET` request to `/v1/jobs/{job_id}`.
 2. Read the `status` field in the response.
-3. If the status is `pending` or `running`, wait before checking again.
+3. If the status is `pending` or `processing`, wait before checking again.
 4. If the status is `completed`, confirm that the processed record count matches your expectations.
 5. If the status is `failed`, review the errors array in the response before deciding whether to resubmit data.
 
@@ -160,8 +145,8 @@ curl --request GET \
 {
   "job_id": "job_7821",
   "status": "completed",
-  "records_processed": 2,
-  "records_failed": 0
+  "processed_records": 2,
+  "failed_records": 0
 }
 ```
 
@@ -170,11 +155,6 @@ curl --request GET \
 **If the job fails:** Open **Resolve failed jobs** to inspect error details. Do not automatically resubmit the same data unless the API guarantees safe retries or supports idempotency.
 
 **Related guide:** For a full walkthrough of submitting a dataset and monitoring the job, see [Sample 6: Integrate with the Meridian Data Platform API](./sample-6-meridian-api-integration-guide.md).
-
-:::note
-*The endpoint, permissions, and responses above are fictional examples and have not been validated against a live API.*
-::: 
-
 
 ### What changed, and why
 
@@ -188,13 +168,10 @@ curl --request GET \
 
 ## 5. Proposed implementation plan
 
-1. **Validate with SMEs:** Review navigation and terminology with representative developers and platform subject-matter experts.
-2. **Confirm content ownership:** Assign maintainers to each section and flag pages requiring technical verification.
-3. **Implement navigation:** Create the new section hierarchy and descriptive titles in the documentation site.
-4. **Migrate content:** Merge duplicates, rewrite priority task pages, and update cross-references.
-5. **Handle retired pages:** Add redirects or deprecation notices where appropriate; check for broken links.
-6. **Quality-check:** Test procedures, review terminology, check accessibility, and confirm navigation works on mobile and desktop.
-7. **Evaluate:** Collect feedback and measure whether users can locate and complete key tasks.
+1. **Validate:** Review the proposed structure and terminology with users and subject-matter experts.
+2. **Restructure:** Implement the navigation hierarchy and assign content ownership.
+3. **Revise and migrate:** Consolidate duplicate content, rewrite priority pages, update links, and redirect retired pages.
+4. **Verify and evaluate:** Validate technical accuracy, accessibility, navigation, and usability.
 
 ## 6. Success criteria and measurement plan
 
