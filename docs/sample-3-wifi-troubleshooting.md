@@ -5,7 +5,15 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 ---
 
 
-https://kgbrowne24.github.io/portfolio-docs/sample-3-wifi-troubleshooting
+## About This Sample
+
+A collection of troubleshooting knowledge base articles designed to help home users resolve common Wi-Fi connectivity issues independently.
+
+**Audience:** Home users with limited technical knowledge.
+
+**Skills demonstrated:** Troubleshooting documentation, knowledge base authoring, plain-language writing, and procedural writing.
+
+**Tools:** Markdown and Docusaurus.
 
 
 ## Wi-Fi is connected but there is no internet
