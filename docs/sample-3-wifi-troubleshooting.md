@@ -5,71 +5,25 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 ---
 
 
-## About This Sample
-
-**Objective:** Demonstrate how to create structured, user-focused troubleshooting documentation that helps users independently diagnose and resolve common technical issues.
-
-**Audience:** Home users with no networking background <br />
-
-**Goal:** Help readers fix common Wi-Fi problems on their own in under 10 minutes <br />
-
-**Tools:** Markdown, Docusaurus, GitHub Pages, Visual Studio Code
-
-**Approach:** Developed five knowledge base articles addressing common Wi-Fi problems. Organized the content around observable symptoms and progressively introduced troubleshooting steps, beginning with simple checks before moving to more advanced solutions.
-
-**Key documentation decisions:**
-- Used symptom-based headings to help users quickly identify relevant information.
-- Organized troubleshooting steps from least disruptive to more advanced actions.
-- Provided clear, sequential instructions with expected results where appropriate.
-- Used accessible language to support users with varying levels of technical experience.
-- Included escalation guidance for issues that cannot be resolved through self-service.
-
-**Skills demonstrated:** Troubleshooting documentation, knowledge base development, technical support content, task-based writing, and user experience.
-
+https://kgbrowne24.github.io/portfolio-docs/sample-3-wifi-troubleshooting
 
 
 ## Wi-Fi is connected but there is no internet
 
-**Symptoms:** Your device shows it's connected to Wi-Fi, but websites and apps won't load.
+**Symptoms:** Your device is connected to Wi-Fi, but websites and apps won't load.
 
 **Try this:**
 
-1. Check another device. If it also has no internet, the problem is your network, not your device.
-2. Unplug the power from your modem and your router. If you have one combined device, unplug that one instead. Wait 30 seconds.
-3. Plug in the modem and wait about two minutes. The lights should turn solid, or stop blinking, before you continue. If you have a combined device, plug it in, wait about two minutes, and skip to step 5.
-4. Plug in the router and wait another two minutes.
-5. Reconnect your device and try loading a website. The page should load.
+1. Check whether another device can access the internet.
+2. If only one device is affected, disconnect it from Wi-Fi and reconnect.
+3. If multiple devices are affected, unplug your modem and router. Wait 30 seconds.
+4. Plug in the modem and wait for its connection lights to stabilize.
+5. Plug in the router and wait for Wi-Fi to become available. If you have a combined modem and router, restart it only once.
+6. Reconnect your device and try loading a website.
 
-**Still not working?** Check your internet provider's website or app for an outage in your area. If there isn't one, contact your provider and tell them you've already restarted your modem and router.
+**Still not working?** Use mobile data to check your internet provider's website or app for an outage. If no outage is reported, contact your provider.
 
-## Wi-Fi is slow in one room
 
-**Symptoms:** Internet works well near your router but slows down or drops in other rooms.
-
-**Why it happens:** Wi-Fi signals get weaker with distance and when they pass through walls, floors, and large objects.
-
-**Try this:**
-
-1. Move closer to the router and run a speed test. If the speed improves a lot, the signal is the issue. If it stays slow, the problem is probably your internet service, not your Wi-Fi.
-2. Place the router in a central, open spot, off the floor and away from metal objects, thick walls, and microwave ovens.
-3. If your router offers two bands, try the 5 GHz network. It's usually faster but covers less distance than 2.4 GHz.
-4. Restart the router, then test the speed again in the slow room. It should be faster than before.
-
-**Still not working?** A mesh system or Wi-Fi extender can help in larger homes. Contact your provider or the router's manufacturer for recommendations.
-
-## I forgot my Wi-Fi password
-
-**Symptoms:** You want to connect a new device but don't know the Wi-Fi password.
-
-**Try this:**
-
-1. Check the label on the bottom or back of your router. You should see a line labeled Password, Wi-Fi Key, or something similar.
-2. If you have a device that's already connected, look in its Wi-Fi settings for an option to show the saved password.
-3. Sign in to your router's settings page, using the address and login printed on the router's label, and look for the Wi-Fi settings. The current password should appear there.
-
-**Last resort:** A factory reset restores the default password, but it also erases all your router settings. Use it only if the other steps don't work.
-
-**Still not working?** If you can't sign in to your router's settings page, contact your internet provider for help.
 
 ## Wi-Fi keeps disconnecting
 
@@ -86,6 +40,23 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 
 **Still not working?** If the connection keeps dropping on every device after these steps, contact your internet provider. Tell them the problem is intermittent and that you've already restarted your equipment, so they can check the line.
 
+
+## Wi-Fi is slow in one room
+
+**Symptoms:** Internet works well near your router but slows down or drops in other rooms.
+
+**Cause:** Wi-Fi signals weaken over distance and when passing through walls, floors, and other obstacles.
+
+**Try this:**
+
+1. Move closer to the router and check whether your connection improves.
+2. Place the router in a central, open location, away from large metal objects and appliances.
+3. If your router offers separate frequency bands, try connecting to the 2.4 GHz network for better coverage over longer distances.
+
+**Still not working?** Consider a mesh Wi-Fi system or Wi-Fi extender to improve coverage.
+
+
+
 ## A device won't join my Wi-Fi network
 
 **Symptoms:** Your device doesn't show your network, says the password is incorrect, or fails to connect.
@@ -101,3 +72,18 @@ description: Five home Wi-Fi troubleshooting articles written for non-technical 
 7. If your router has separate 2.4 GHz and 5 GHz networks, try the 2.4 GHz one. Some older devices can't join 5 GHz networks.
 
 **Still not working?** If only one device can't connect, contact the device's manufacturer. If none can, contact your internet provider.
+
+## I forgot my Wi-Fi password
+
+**Try this:**
+
+1. Check your router's label for the default Wi-Fi password if you haven't changed it.
+2. On a device that's already connected, check the Wi-Fi settings for an option to view or share the saved password.
+3. Sign in to your router's administration interface to view or change the Wi-Fi password.
+
+**Still not working?** Contact your internet provider or router manufacturer for assistance.
+
+:::caution
+A factory reset erases custom router settings and may require you to reconfigure your internet connection. Consult your provider or router manufacturer before performing a reset.
+:::
+
