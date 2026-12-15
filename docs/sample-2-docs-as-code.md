@@ -2,7 +2,7 @@
 title: "Sample 2: Docs-as-Code Site"
 sidebar_position: 2
 description: "How this portfolio is built with Markdown, Git, and Docusaurus on GitHub Pages."
-## About This Sample
+---
 
 A working documentation site demonstrating a docs-as-code approach to authoring, organizing, versioning, and publishing technical content.
 
