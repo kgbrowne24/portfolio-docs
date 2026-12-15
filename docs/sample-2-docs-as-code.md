@@ -3,27 +3,17 @@ title: "Sample 2: Docs-as-Code Site"
 sidebar_position: 2
 description: "How this portfolio is built with Markdown, Git, and Docusaurus on GitHub Pages."
 ---
-
 ## About This Sample
 
-**Objective:** Demonstrate how a docs-as-code workflow supports collaborative documentation development, version control, and consistent publishing.
+A working documentation site demonstrating a docs-as-code approach to authoring, organizing, versioning, and publishing technical content.
 
-**Audience:** Hiring managers and engineers reviewing my workflow. <br />
+**Audience:** Hiring managers and documentation teams.
 
-**Tools:** Markdown/MDX, Git, GitHub, GitHub Pages, Docusaurus, Node.js
+**Skills demonstrated:** Docs-as-code, documentation management, version control, and static site publishing.
 
-**What it shows:** Markdown authoring, a Git-based publishing workflow, and a static site built with Docusaurus.
+**Tools:** Markdown/MDX, Docusaurus, Git, GitHub, and GitHub Pages.
 
-**Approach:** Built this portfolio site with Markdown, Git, GitHub, and Docusaurus, and documented how it's set up. Each page is a Markdown file in a Git repository. I preview changes locally and publish them to GitHub Pages.
-
-**Key documentation decisions:**
-- Used Markdown to keep documentation portable, readable, and easy to maintain.
-- Organized documentation within a Docusaurus site to demonstrate structured navigation and publishing.
-- Showed how Git branches and pull requests can support collaborative review.
-- Applied consistent formatting and content organization to improve maintainability.
-- Used GitHub to make the documentation source accessible alongside the published site.
-
-**Skills demonstrated:** Docs-as-code workflows, version control, static site publishing, documentation maintenance, and technical collaboration.
+[View the GitHub repository](https://github.com/kgbrowne24/portfolio-docs).
 
 **Source:** [github.com/kgbrowne24/portfolio-docs](https://github.com/kgbrowne24/portfolio-docs)
 
@@ -34,7 +24,8 @@ description: "How this portfolio is built with Markdown, Git, and Docusaurus on 
 portfolio-docs/
 ├── docs/
 │   ├── assets/
-│   │   ├── Kelly-Browne-Resume.pdf
+│   │   ├── Kelly-Browne-Resume-dec.pdf
+│   │   ├── Kelly-Browne-Resume-rev.pdf
 │   │   └── coffee-sales.csv
 │   ├── intro.md
 │   ├── sample-1-tableau-public-dashboard.md

@@ -20,6 +20,12 @@ My professional work is confidential, so these samples use public or fictional s
 
 Markdown/MDX, Docusaurus, Git, GitHub, and GitHub Pages.
 
+## How I work
+
+- Each sample is a Markdown file in `docs/`.
+- I edit Markdown files locally, preview with npm start, and publish with Git.
+- I publish the site with `GIT_USER=kgbrowne24 `npm run deploy`.
+
 ## Run locally
 
 1. Install a current LTS version of Node.js.
