@@ -1,0 +1,95 @@
+---
+title: "One Idea, Three Audiences: Explaining MCP"
+sidebar_position:7
+description: "A technical storytelling sample demonstrating how a single AI concept can be communicated to three distinct audiences."
+---
+
+# One Idea, Three Audiences: Explaining MCP
+
+## About this sample
+
+Effective technical communication requires an understanding of not only the technology but also the audience, what they already know, and what they need to know.
+
+This sample demonstrates how a single technical concept — Model Context Protocol (MCP) — can be communicated to three different audiences by adapting the language, structure, and level of technical detail.
+
+## Version 1: End-user explainer
+
+### How MCP extends the capabilities of your AI assistant
+
+AI assistants can answer questions, generate content, and help you work through complex problems. But what if you want your assistant to find a document, review your calendar, or retrieve information from a business application?
+
+To perform these tasks, the assistant needs a way to connect to external tools and data sources. That's where Model Context Protocol (MCP) comes in.
+
+MCP is an open standard that provides a common way for AI applications to connect to external systems. Think of it as the USB-C of AI integrations: rather than requiring a custom connection for every tool or service, MCP provides a standardized way for compatible applications to communicate.
+
+**What does this mean for you?**
+
+Depending on the connections available to your AI assistant and the permissions you grant, you could:
+
+- Find and summarize documents stored in a connected application.
+- Review your calendar and prepare for upcoming meetings.
+- Retrieve information from business systems using natural language.
+
+You don't need to understand how these connections work behind the scenes. The value is in being able to access information and perform tasks across connected applications without leaving your AI interface.
+
+---
+
+## Version 2: Developer guide
+
+### Getting started with MCP: Understanding the architecture
+
+Model Context Protocol (MCP) is an open standard that simplifies how AI applications connect to external tools, services, and data sources.
+
+Rather than building a separate integration for each AI application, developers can expose capabilities through an MCP server that compatible applications can discover and use.
+
+#### Core components
+
+| Component | Description |
+| --- | --- |
+| Host | The AI application that manages connections to MCP servers. |
+| Client | A component within the host that communicates with an MCP server. |
+| Server | A program that exposes tools, resources, or prompts to a client. |
+| Tools | Functions that perform specific tasks, such as retrieving a record or creating a support ticket. |
+| Resources | Data or contextual information made available to the client. |
+| Prompts | Reusable prompt templates provided by the server. |
+| Transport | The mechanism used to exchange messages between the client and server. |
+
+#### How it works
+
+Consider an AI application that needs to retrieve customer information from an external system.
+
+1. The MCP client establishes a connection with the server.
+2. The client discovers the tools available through the server, including their descriptions and input schemas.
+3. When a user submits a request, the AI application determines whether an available tool can help fulfill it.
+4. The client sends a tool call to the server.
+5. The server executes the requested operation and returns the result.
+6. The AI application uses the returned information to respond to the user.
+
+#### Building your first MCP server
+
+Start with a simple, well-defined task, such as retrieving a record by ID.
+
+Define the task as a tool, specify its required inputs, and provide a clear description of what it does. Then test the tool using an MCP-compatible client.
+
+Pay particular attention to tool descriptions and input schemas. These help the AI application determine when and how to use the available tools.
+
+{/* TODO: Add a tested MCP server code example. */}
+
+---
+
+## Version 3: Developer community post
+
+### Implementing MCP: What have you learned so far?
+
+I'm exploring MCP and would be interested in hearing from developers who have implemented it, particularly in production environments.
+
+While the concept of a standardized approach to AI integrations is straightforward, I'm curious about the practical challenges that arise during implementation.
+
+- How do you determine which capabilities to expose as tools?
+- How much effort goes into writing effective tool descriptions?
+- What challenges have you encountered with authentication and permissions?
+- How do you decide whether to consolidate capabilities into one server or distribute them across multiple servers?
+
+I'm developing an introductory guide to MCP and would like to address some of the challenges developers actually encounter, rather than focusing solely on the implementation process.
+
+I'd appreciate any insights or lessons learned.
