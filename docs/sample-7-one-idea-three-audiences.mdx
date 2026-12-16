@@ -66,17 +66,30 @@ Consider an AI application that needs to retrieve customer information from an e
  5. The server executes the requested operation and returns the result.
  6. The AI application uses the returned information to respond to the user.
 
-#### Building your first MCP server
+#### Implementation considerations
 
-Start with a simple, well-defined task, such as retrieving a record by ID.
+When designing an MCP server, start by identifying a
+specific capability you want to expose to an AI
+application, such as retrieving a customer record
+or searching a knowledge base.
 
-Define the task as a tool, specify its required inputs, and provide a clear description of what it does. Then test the tool using an MCP-compatible client.
+Consider the following:
 
-Pay particular attention to tool descriptions and input schemas. These help the AI application determine when and how to use the available tools.
+- **Scope:** Define what each tool does and keep its
+  responsibilities focused.
+- **Input schemas:** Specify the information required
+  to execute each tool.
+- **Tool descriptions:** Clearly communicate what each
+  tool does and when it should be used.
+- **Security:** Consider authentication, permissions,
+  and access to sensitive data.
+
+For implementation guidance, SDKs, and code examples,
+refer to the official
+[Model Context Protocol documentation](https://modelcontextprotocol.io/).
 
 {/* TODO: Add a tested MCP server code example. */}
 
----
 
 ## Version 3: Developer community post
 
