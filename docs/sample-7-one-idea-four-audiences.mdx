@@ -73,6 +73,7 @@ Consider an AI application that needs to retrieve customer information from an e
 :::tip 
 
 **Implementation considerations**
+<br />
 When designing an MCP server, identify a specific capability you want to expose to an AI application, such as retrieving a customer record or searching a knowledge base.
 
 Consider the following:
@@ -91,8 +92,9 @@ Consider the following:
 
 To put these concepts into practice, let's build a simple MCP server that exposes a customer lookup tool.
 
-We'll use Python and the MCP SDK to define a tool that retrieves customer information by ID from a small set of fictional records. We'll then use MCP Inspector to discover the tool, execute a request, and examine the response.
+We'll use Python and the MCP SDK to define a tool that retrieves customer information by ID from a small set of fictional records.
 
+To test the implementation, we'll use MCP Inspector, a developer tool that allows us to connect to an MCP server, discover its capabilities, execute tools, and examine responses without requiring an AI application.
 **Prerequisites:** `Python 3.12`, `Node.js`, and `npm`. (This example uses a macOS environment.)
 
 ##### Step 1: Set up the environment
@@ -149,7 +151,7 @@ The `@mcp.tool()` decorator exposes the `get_customer` function as a discoverabl
 
 ##### Step 3: Test the tool using MCP Inspector
 
-MCP Inspector provides both a browser-based interface and a command-line interface (CLI) for testing MCP servers without requiring an AI application.
+Use MCP Inspector's command-line interface (CLI) to execute the `get_customer` tool with a customer ID of `1001`:
 
 Use the CLI to execute the `get_customer` tool with a customer ID of `1001`:
 
@@ -196,7 +198,9 @@ For additional implementation guidance, SDKs, and code examples, refer to the of
 
 I recently built a simple MCP server in Python that exposes a customer lookup tool. I found the implementation fairly straightforward, but getting everything running proved more challenging than I expected.
 
-I encountered SDK compatibility issues and a timeout when executing the tool through MCP Inspector's browser interface. After confirming that the server registered the tool correctly and that the underlying function worked, I switched to Inspector's CLI and successfully tested both valid and invalid customer IDs.
+I initially installed version 2.x of the MCP Python SDK, but my implementation used the `FastMCP` class from version 1.x. To resolve the compatibility issue, I installed version 1.x of the SDK.
+
+I also encountered a request timeout when testing the customer lookup tool through MCP Inspector's browser interface. After confirming that the server registered the tool correctly and that the underlying Python function returned the expected results, I switched to Inspector's command-line interface (CLI). I successfully executed the tool and verified its response to both valid and invalid customer IDs.
 
 The experience reinforced the value of testing individual components before troubleshooting an entire integration.
 
@@ -220,12 +224,14 @@ Model Context Protocol (MCP) offers an alternative: a standardized approach to c
 
 Rather than developing separate integrations for each AI application, organizations can build reusable connections that support multiple compatible applications.
 
-#### Business value
+#### Potential business benefits
 
-- **Reduced integration costs:** Minimize the development and maintenance of application-specific integrations.
-- **Increased productivity:** Enable employees to access information and perform tasks across connected business systems through a single AI interface.
-- **Greater flexibility:** Reduce dependence on individual AI providers through standardized integrations.
+- **Lower integration costs:** Reduce the need to develop and maintain separate integrations for each AI application.
+- **Improved productivity:** Enable employees to access information and perform tasks across connected business systems through a single AI interface.
+- **Greater flexibility:** Give organizations more options when selecting compatible AI applications.
 - **Scalability:** Reuse existing integrations as AI adoption expands across the organization.
+
+The extent of these benefits depends on an organization's existing infrastructure, integration requirements, and implementation strategy.
 
 #### Enterprise considerations
 
