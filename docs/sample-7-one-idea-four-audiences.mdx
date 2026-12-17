@@ -11,17 +11,21 @@ description: "A technical storytelling sample demonstrating how a single AI conc
 
 Effective technical communication requires an understanding of not only the technology but also the audience, what they already know, and what they need to know.
 
-This sample demonstrates how a single technical concept — Model Context Protocol (MCP) — can be communicated to three different audiences by adapting the language, structure, and level of technical detail.
+This sample demonstrates how a single technical concept — Model Context Protocol (MCP) — can be communicated to four different audiences by adapting the language, structure, and level of technical detail.
 
 ## Version 1: End-user explainer
 
 ### How MCP extends the capabilities of your AI assistant
 
-AI assistants can answer questions, generate content, and help you work through complex problems. But what if you want your assistant to find a document, review your calendar, or retrieve information from a business application?
+### What if your AI assistant could access the tools you already use?
 
-To perform these tasks, the assistant needs a way to connect to external tools and data sources. That's where Model Context Protocol (MCP) comes in.
+It's Monday morning. A project manager is preparing for a weekly status meeting. She needs to review last week's meeting notes, check the status of several project tasks, and identify upcoming deadlines.
 
-MCP is an open standard that provides a common way for AI applications to connect to external systems. Think of it as the USB-C of AI integrations: rather than requiring a custom connection for every tool or service, MCP provides a standardized way for compatible applications to communicate.
+The information is spread across three different applications. Instead of opening each one and piecing together an update, what if she could simply ask her AI assistant to do it?
+
+That's the kind of experience Model Context Protocol (MCP) helps make possible.
+
+MCP is an open standard that provides a common way for AI applications to connect to external tools and data sources. Think of it as the USB-C of AI integrations: a standardized connection that enables compatible applications to communicate without requiring a custom integration for each one.
 
 **What does this mean for you?**
 
@@ -34,14 +38,13 @@ Depending on the connections available to your AI assistant and the permissions 
 You don't need to understand how these connections work behind the scenes. The value is in being able to access information and perform tasks across connected applications without leaving your AI interface.
 
 ---
+## Version 2: Developer-focused technical overview
 
-## Version 2: Developer guide
+### Getting started with MCP: From concept to implementation
 
-### Getting started with MCP: Understanding the architecture
+Imagine you've built a customer lookup service and want to make it accessible to multiple AI applications. Rather than developing and maintaining a separate integration for each application, what if you could expose that functionality once?
 
-Model Context Protocol (MCP) is an open standard that simplifies how AI applications connect to external tools, services, and data sources.
-
-Rather than building a separate integration for each AI application, developers can expose capabilities through an MCP server that compatible applications can discover and use.
+Model Context Protocol (MCP) provides a standardized way to do just that. Developers can expose tools, resources, and prompts through an MCP server that compatible AI applications can discover and use.
 
 #### Core components
 
@@ -59,55 +62,137 @@ Rather than building a separate integration for each AI application, developers 
 
 Consider an AI application that needs to retrieve customer information from an external system.
 
- 1. The MCP client establishes a connection with the server.
- 2. The client discovers the tools available through the server, including their descriptions and input schemas.
- 3. When a user submits a request, the AI application determines whether an available tool can help fulfill it.
- 4. The client sends a tool call to the server.
- 5. The server executes the requested operation and returns the result.
- 6. The AI application uses the returned information to respond to the user.
+1. The MCP client establishes a connection with the server.
+2. The client discovers the tools available through the server, including their descriptions and input schemas.
+3. When a user submits a request, the AI application determines whether an available tool can help fulfill it.
+4. The client sends a tool call to the server.
+5. The server executes the requested operation and returns the result.
+6. The AI application uses the returned information to respond to the user.
 
 #### Implementation considerations
 
-When designing an MCP server, start by identifying a
-specific capability you want to expose to an AI
-application, such as retrieving a customer record
-or searching a knowledge base.
+When designing an MCP server, start by identifying a specific capability you want to expose to an AI application, such as retrieving a customer record or searching a knowledge base.
 
 Consider the following:
 
-- **Scope:** Define what each tool does and keep its
-  responsibilities focused.
-- **Input schemas:** Specify the information required
-  to execute each tool.
-- **Tool descriptions:** Clearly communicate what each
-  tool does and when it should be used.
-- **Security:** Consider authentication, permissions,
-  and access to sensitive data.
+- **Scope:** Define what each tool does and keep its responsibilities focused.
+- **Input schemas:** Specify the information required to execute each tool.
+- **Tool descriptions:** Clearly communicate what each tool does and when it should be used.
+- **Security:** Consider authentication, permissions, and access to sensitive data.
 
-For implementation guidance, SDKs, and code examples,
-refer to the official
-[Model Context Protocol documentation](https://modelcontextprotocol.io/).
+#### Hands-on example: Building a customer lookup server
 
-{/* TODO: Add a tested MCP server code example. */}
+To put these concepts into practice, let's build a simple MCP server that exposes a customer lookup tool.
+
+Using Python and the MCP SDK, we'll define a tool that retrieves customer information by ID from a small set of fictional records. We'll then use MCP Inspector to discover the tool, execute a request, and examine the response.
+
+**Prerequisites:** Python 3.10 or later, Node.js, and npm. The following commands assume a macOS environment with Python 3.12 installed.
+
+##### Step 1: Set up the environment
+
+Create a project directory and a Python virtual environment to isolate project dependencies.
+
+```bash
+mkdir mcp-customer-lookup
+cd mcp-customer-lookup
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Update the package installation tools and install the MCP Python SDK:
+
+```bash
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install --only-binary=:all: "mcp[cli]<2"
+```
+
+This example uses version 1.x of the MCP Python SDK.
+
+Verify the installation:
+
+```bash
+mcp --help
+```
+
+##### Step 2: Create the MCP server
+
+Create a file named `server.py` and add the following code:
+
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("Customer Lookup")
+
+customers = {
+    "1001": {"name": "Alex Morgan", "company": "Meridian", "status": "Active"},
+    "1002": {"name": "Jamie Chen", "company": "Acme", "status": "Active"},
+    "1003": {"name": "Taylor Reed", "company": "Summit", "status": "Inactive"}
+}
+
+@mcp.tool()
+def get_customer(customer_id: str) -> dict:
+    """Retrieve customer information by customer ID."""
+    return customers.get(customer_id, {"error": "Customer not found"})
+
+if __name__ == "__main__":
+    mcp.run()
+```
+
+The `@mcp.tool()` decorator exposes the `get_customer` function as a discoverable MCP tool. The function's parameter and docstring help define its input schema and description.
+
+##### Step 3: Test the tool using MCP Inspector
+
+MCP Inspector provides both a browser-based interface and a command-line interface (CLI) for testing MCP servers without requiring an AI application.
+
+Using the CLI, execute the `get_customer` tool with a customer ID of `1001`:
+
+```bash
+npx @modelcontextprotocol/inspector --cli .venv/bin/python server.py \
+  --method tools/call \
+  --tool-name get_customer \
+  --tool-arg customer_id=1001
+```
+
+Inspector connects to the server, discovers the available tools, and executes the requested tool.
+
+The response contains the following customer information:
+
+```json
+{
+  "name": "Alex Morgan",
+  "company": "Meridian",
+  "status": "Active"
+}
+```
+
+![Successful customer lookup using MCP Inspector CLI](/img/mcp-customer-lookup-success.png)
+
+*Successful tool execution using MCP Inspector's command-line interface.*
+
+The response includes `"isError": false`, confirming successful tool execution.
+
+To verify how the server handles an unknown customer, repeat the command using a customer ID of `9999`. The server returns a `Customer not found` message.
+
+For additional implementation guidance, SDKs, and code examples, refer to the official [Model Context Protocol documentation](https://modelcontextprotocol.io/).
 
 ---
-
 ## Version 3: Developer community post
 
-### Implementing MCP: What have you learned so far?
+### Building my first MCP server: A few lessons learned
 
-I'm exploring MCP and would be interested in hearing from developers who have implemented it, particularly in production environments.
+I recently built a simple MCP server in Python that exposes a customer lookup tool. The implementation itself was fairly straightforward, but getting everything running proved more challenging than I expected.
 
-While the concept of a standardized approach to AI integrations is straightforward, I'm curious about the practical challenges that arise during implementation.
+I encountered SDK compatibility issues and a timeout when executing the tool through MCP Inspector's browser interface. After verifying that the server registered the tool correctly and that the underlying function worked, I switched to Inspector's CLI and successfully tested both valid and invalid customer IDs.
 
-- How do you determine which capabilities to expose as tools?
-- How much effort goes into writing effective tool descriptions?
-- What challenges have you encountered with authentication and permissions?
-- How do you decide whether to consolidate capabilities into one server or distribute them across multiple servers?
+One takeaway was the value of testing individual components before troubleshooting the entire integration.
 
-I'm developing an introductory guide to MCP and would like to address some of the challenges developers actually encounter, rather than focusing solely on the implementation process.
+For those of you building MCP servers beyond simple prototypes, I'm curious:
 
-I'd appreciate any insights or lessons learned.
+- What's your preferred approach to testing and debugging MCP servers?
+- How do you manage SDK dependencies and version compatibility?
+- What have you learned about writing effective tool descriptions?
+
+I'd be interested in hearing what others have learned, particularly when moving from a working prototype to a production implementation.
 
 ---
 
@@ -115,21 +200,40 @@ I'd appreciate any insights or lessons learned.
 
 ### Connecting AI to the enterprise: The value of MCP
 
-As organizations adopt AI, one of the challenges they face is connecting AI applications to the systems and data their employees rely on every day.
+An organization invests in AI to improve employee productivity, only to discover that connecting its AI applications to existing business systems requires significant development effort. As more AI applications are introduced, the number of integrations — and the cost of maintaining them — grows.
 
-Traditionally, these connections have required custom integrations, each with its own development and maintenance requirements. As AI adoption expands, so does the complexity of managing these integrations.
+Model Context Protocol (MCP) offers an alternative: a standardized approach to connecting AI applications to the tools, services, and data organizations already use.
 
-Model Context Protocol (MCP) provides a standardized approach to connecting AI applications to external tools and data sources.
+Rather than developing separate integrations for each AI application, organizations can build reusable connections that support multiple compatible applications.
 
 #### Business value
 
-- **Reduced integration complexity:** Reduce the need to develop and maintain application-specific integrations.
+- **Reduced integration costs:** Minimize the development and maintenance of application-specific integrations.
 - **Increased productivity:** Enable employees to access information and perform tasks across connected business systems through a single AI interface.
-- **Greater flexibility:** Integrate compatible AI applications and services without relying on a single provider.
-- **Scalability:** Reuse existing MCP integrations across compatible applications as AI adoption expands.
+- **Greater flexibility:** Reduce dependence on individual AI providers through standardized integrations.
+- **Scalability:** Reuse existing integrations as AI adoption expands across the organization.
 
 #### Enterprise considerations
 
-While MCP provides a foundation for interoperability, organizations must still establish appropriate security controls, access permissions, and data governance practices.
+Standardization alone does not guarantee security or successful adoption. Organizations must still establish appropriate access controls, data governance practices, and security policies.
 
-By standardizing how AI applications connect to enterprise systems, MCP can help organizations integrate AI into existing business workflows more efficiently.
+The value of MCP extends beyond technical interoperability. It offers organizations an opportunity to reduce integration complexity and make AI a more practical part of everyday business operations.
+
+---
+
+## Behind the writing: Adapting content for the audience
+
+Each version communicates the same technology but uses a different approach based on the audience's needs, technical knowledge, and intended outcome.
+
+| Audience | Communication objective | Storytelling approach | Technical depth | Tone |
+| --- | --- | --- | --- | --- |
+| End user | Demonstrate practical value | Relatable workplace scenario | Low | Conversational |
+| Developer | Build understanding and enable implementation | Engineering challenge and tested example | High | Instructional |
+| Developer community | Encourage discussion and knowledge sharing | Firsthand experience and lessons learned | Moderate to high | Informal and inquisitive |
+| Business leader | Communicate business value and adoption considerations | Business challenge and potential outcomes | Low | Strategic |
+
+The developer example was built and tested to validate the technical content. Challenges encountered during implementation also informed the developer community post.
+
+The underlying technology remains the same. What changes is the context, terminology, structure, and emphasis.
+
+Effective technical storytelling starts with understanding what matters to the audience and shaping the content around those needs.
