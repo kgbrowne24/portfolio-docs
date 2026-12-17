@@ -93,7 +93,7 @@ To put these concepts into practice, let's build a simple MCP server that expose
 
 We'll use Python and the MCP SDK to define a tool that retrieves customer information by ID from a small set of fictional records. We'll then use MCP Inspector to discover the tool, execute a request, and examine the response.
 
-**Prerequisites:** Python 3.12, Node.js, and npm. This example uses a macOS environment.
+**Prerequisites:** `Python 3.12`, `Node.js`, and `npm`. (This example uses a macOS environment.)
 
 ##### Step 1: Set up the environment
 
@@ -171,6 +171,12 @@ The server returns the following customer information within the tool response:
   "status": "Active"
 }
 ```
+
+:::note[About this example]
+
+I used ChatGPT to explore potential MCP use cases and assist with developing a customer lookup scenario. I then built, tested, and troubleshot the implementation to validate the technical content and document a working example.
+
+:::
 
 ![Successful customer lookup using MCP Inspector CLI](/img/mcp-customer-lookup-success.png)
 
