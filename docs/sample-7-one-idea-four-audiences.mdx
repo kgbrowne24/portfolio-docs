@@ -155,12 +155,9 @@ if __name__ == "__main__":
 ```
 
 The `@mcp.tool()` decorator exposes the `get_customer` function as a discoverable MCP tool. The SDK uses the function's parameter and docstring to help define its input schema and description.
-
 ##### Step 3: Test the tool using MCP Inspector
 
 Use MCP Inspector's command-line interface (CLI) to execute the `get_customer` tool with a customer ID of `1001`:
-
-Use the CLI to execute the `get_customer` tool with a customer ID of `1001`:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli .venv/bin/python server.py \
@@ -181,21 +178,21 @@ The server returns the following customer information within the tool response:
 }
 ```
 
-:::note[About this example]
-
-I used ChatGPT to explore potential MCP use cases and assist with developing a customer lookup scenario. I then built, tested, and troubleshot the implementation to validate the technical content and document a working example.
-
-:::
-
 ![Successful customer lookup using MCP Inspector CLI](/img/mcp-customer-lookup-success.png)
 
-*Successful tool execution using MCP Inspector's command-line interface.*
+*Figure 1. MCP Inspector successfully executes the `get_customer` tool and returns the customer record associated with ID 1001.*
 
 The response includes `"isError": false`, confirming successful tool execution.
 
 To verify how the server handles an unknown customer, repeat the command using a customer ID of `9999`. The server returns a `Customer not found` message.
 
 For additional implementation guidance, SDKs, and code examples, refer to the official [Model Context Protocol documentation](https://modelcontextprotocol.io/).
+
+:::note[About this example]
+
+I used ChatGPT to explore potential MCP use cases and assist with developing a customer lookup scenario. I then built, tested, and troubleshot the implementation to validate the technical content and document a working example.
+
+:::
 
 ---
 
