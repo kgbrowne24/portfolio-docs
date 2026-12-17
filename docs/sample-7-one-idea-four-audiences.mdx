@@ -38,101 +38,57 @@ You don't need to understand how these connections work behind the scenes. You c
 
 ---
 
-## Version 2: Developer-focused technical overview
+## Version 2: Developer tutorial
 
-### Getting started with MCP: From concept to implementation
+### Getting started with MCP: Build a customer lookup tool
 
-Imagine you've built a customer lookup service and want to make it accessible to multiple AI applications. Rather than developing and maintaining a separate integration for each application, what if you could expose that functionality once?
+You've built a customer lookup service, and now three different AI applications want to use it. Without a shared standard, that means three separate integrations to build and maintain.
 
-Model Context Protocol (MCP) provides a standardized way to do just that. Developers can expose tools, resources, and prompts through an MCP server that compatible AI applications can discover and use.
+Model Context Protocol (MCP) offers another route: expose your functionality once through an MCP server, and any compatible AI application can discover and use it.
 
-#### Core components
+#### The four terms you need
 
-| Component | Description |
-| --- | --- |
-| Host | The AI application that manages connections to MCP servers. |
-| Client | A component within the host that communicates with an MCP server. |
-| Server | A program that exposes tools, resources, or prompts to a client. |
-| Tools | Functions that perform specific tasks, such as retrieving a record or creating a support ticket. |
-| Resources | Data or contextual information that the server makes available to the client. |
-| Prompts | Reusable prompt templates that the server provides. |
-| Transport | The mechanism through which the client and server exchange messages. |
+- **Server:** the program you write. It exposes capabilities to AI applications.
+- **Tool:** a function the server offers, such as "look up a customer by ID."
+- **Client:** the component that connects to a server and calls its tools.
+- **Host:** the AI application that manages those connections.
 
-#### How it works
+(MCP servers can also expose *resources* and *prompts*. This tutorial sticks to tools.)
 
-Consider an AI application that needs to retrieve customer information from an external system.
+#### How a request flows
 
-1. The MCP client establishes a connection with the server.
-2. The client discovers the tools the server exposes, including their descriptions and input schemas.
-3. When a user submits a request, the AI application determines whether an available tool can help fulfill it.
-4. The client sends a tool call to the server.
-5. The server executes the requested operation and returns the result.
-6. The AI application uses the result to respond to the user.
+1. The client connects to your server and asks what tools it offers.
+2. Your server replies with each tool's description and input requirements.
+3. When a user asks a question, the AI application decides whether a tool can help and sends a call.
+4. Your server runs the tool and returns the result, which the AI uses in its answer.
 
+Because the AI chooses tools based on their descriptions, a clear, specific description matters as much as the code.
 
-:::tip 
-
-**Implementation considerations**
-
-When designing an MCP server, identify a specific capability you want to expose to an AI application, such as retrieving a customer record or searching a knowledge base.
-
-Consider the following:
-
-- **Scope:** Define what each tool does and keep its responsibilities focused.
-- **Input schemas:** Specify the information each tool requires.
-- **Tool descriptions:** Clearly describe what each tool does and when to use it.
-- **Security:** Consider authentication, permissions, and access to sensitive data.
-
+:::note What tripped me up
+Two things cost me time on my first build. I installed version 2.x of the MCP Python SDK, but my code used the `FastMCP` class from 1.x, so I pinned version 1.x. Then the tool timed out in MCP Inspector's browser interface even though the function worked, so I switched to its command-line interface. Both are covered below.
 :::
 
+<details>
+<summary>Hands-on: build and test the server (3 steps)</summary>
 
-
-
-#### Hands-on example: Building a customer lookup server
-
-To put these concepts into practice, let's build a simple MCP server that exposes a customer lookup tool.
-
-We'll use Python and the MCP SDK to define a tool that retrieves customer information by ID from a small set of fictional records.
-
-To test the implementation, we'll use MCP Inspector, a developer tool that allows us to complete the following without requiring an AI application:
-
-- Connect to an MCP server
-- Discover its capabilities
-- Execute tools
-- and examine responses 
-
-
-**Prerequisites:** `Python 3.12`, `Node.js`, and `npm`. (This example uses a macOS environment.)
+**Prerequisites:** `Python 3.12`, `Node.js`, and `npm`. (This example uses macOS.)
 
 ##### Step 1: Set up the environment
-
-Create a project directory and a Python virtual environment to isolate project dependencies.
 
 ```bash
 mkdir mcp-customer-lookup
 cd mcp-customer-lookup
 python3.12 -m venv .venv
 source .venv/bin/activate
-```
-
-Update the package installation tools and install the MCP Python SDK:
-
-```bash
 python -m pip install --upgrade pip setuptools wheel
 python -m pip install --only-binary=:all: "mcp[cli]<2"
 ```
 
-This example uses version 1.x of the MCP Python SDK.
+The `<2` pins the SDK to version 1.x.
 
-Verify the installation:
+##### Step 2: Create the server
 
-```bash
-mcp --help
-```
-
-##### Step 2: Create the MCP server
-
-Create a file named `server.py` and add the following code:
+Create a file named `server.py`:
 
 ```python
 from mcp.server.fastmcp import FastMCP
@@ -154,10 +110,11 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-The `@mcp.tool()` decorator exposes the `get_customer` function as a discoverable MCP tool. The SDK uses the function's parameter and docstring to help define its input schema and description.
-##### Step 3: Test the tool using MCP Inspector
+The `@mcp.tool()` decorator exposes `get_customer` as a discoverable tool. The SDK uses the function's parameter and docstring to build its input schema and description.
 
-Use MCP Inspector's command-line interface (CLI) to execute the `get_customer` tool with a customer ID of `1001`:
+##### Step 3: Test with MCP Inspector
+
+MCP Inspector is a developer tool that lets you connect to a server, run its tools, and examine the responses without an AI application. Run the tool with customer ID `1001`:
 
 ```bash
 npx @modelcontextprotocol/inspector --cli .venv/bin/python server.py \
@@ -166,9 +123,7 @@ npx @modelcontextprotocol/inspector --cli .venv/bin/python server.py \
   --tool-arg customer_id=1001
 ```
 
-Inspector connects to the server, discovers the available tools, and executes the requested tool.
-
-The server returns the following customer information within the tool response:
+The server returns:
 
 ```json
 {
@@ -178,21 +133,18 @@ The server returns the following customer information within the tool response:
 }
 ```
 
+
 ![Successful customer lookup using MCP Inspector CLI](/img/mcp-customer-lookup-success.png)
 
 *Figure 1. MCP Inspector successfully executes the `get_customer` tool and returns the customer record associated with ID 1001.*
 
-The response includes `"isError": false`, confirming successful tool execution.
+The response includes `"isError": false`, confirming success. To test the error case, repeat the command with ID `9999` and the server returns `Customer not found`.
 
-To verify how the server handles an unknown customer, repeat the command using a customer ID of `9999`. The server returns a `Customer not found` message.
+</details>
 
-For additional implementation guidance, SDKs, and code examples, refer to the official [Model Context Protocol documentation](https://modelcontextprotocol.io/).
+For more SDKs and examples, see the official [Model Context Protocol documentation](https://modelcontextprotocol.io/).
 
-:::note[About this example]
-
-I used ChatGPT to explore potential MCP use cases and assist with developing a customer lookup scenario. I then built, tested, and troubleshot the implementation to validate the technical content and document a working example.
-
-:::
+*About this example: I used ChatGPT to explore MCP use cases and develop the customer lookup scenario. I then built, tested, and troubleshot the implementation myself to validate the technical content.*
 
 ---
 
